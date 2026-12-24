@@ -1,4 +1,8 @@
 /* Host-side contract test for protected_action(). No Switch runtime is used. */
+#ifndef _WIN32
+#define _POSIX_C_SOURCE 200809L
+#include <unistd.h>
+#endif
 #include <assert.h>
 #include <stdarg.h>
 #include <stdint.h>
