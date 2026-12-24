@@ -130,7 +130,7 @@ def test(output):
     output.mkdir(parents=True,exist_ok=True);cases=[]
     def check(name,condition):assert condition,name;cases.append(name)
     fixture=json.loads((ROOT/'tests/fixtures/megatard-1.0.5-restore.json').read_text())
-    restored=(ROOT/'romfs/builtin_mods/megatard/ragemenu.nsc').read_bytes()
+    restored=(ROOT/'tests/fixtures/megatard-1.0.5-zh.nsc').read_bytes()
     original=original_from_restored(restored,fixture)
     check('only documented language regions and appended text differ',hashlib.sha256(original).hexdigest()==fixture['original_sha256'])
     check('patch is exactly reproducible',patch.restore(original)==restored and hashlib.sha256(restored).hexdigest()==fixture['restored_sha256'])

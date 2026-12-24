@@ -1,5 +1,43 @@
 # GTA5-Switch-Toolbox
 
+## 界面与操作
+
+总览提供六个入口。用方向键移动，按 A 打开，或直接触摸卡片。L / R 切页，B 返回顶部导航。在顶部按左右选页，按下进入内容。
+在列表首行按上可切换分栏。按 X 在列表和操作栏之间切换。确认窗口内可上下滚动查看长内容，按 A 执行，按 B 取消。存档转换位于「存档与备份」，4 核补丁位于「高级工具」。
+
+## 高级工具 → 4 核补丁
+
+两个补丁均已从 core4_only.zip 内置到 NRO。请完全退出游戏，进入「高级工具」，将焦点移到分栏后按左右切到「4 核补丁」。没有 update.rpf 也可以进入。按 A 查看确认内容，按 B 取消。触屏可点选条目后点「执行所选」。
+
+1. 核对第一行的写入路径。已有 main.npdm 时优先选择它所在的目录，两边都有时优先 contents。如果没有文件，已存在本游戏的 contents 目录时选 contents，否则选 titles。可手动「切换目录」，这不会移动文件。新版 Atmosphère 使用 contents，旧版使用 titles。请勿重复安装。
+2. 选择「启用第 4 核（必需）」。工具将 main.npdm.4core.bin（1,604 B）写为 main.npdm。它只替换与补丁仅有两处核心上限差异的原版文件。陌生配置会保留。
+3. MEGATARD v1.1 Hard 已允许第 4 核，检测到该文件时保留菜单的 SD 权限。如果两者都需要，请先装菜单。如果先前装了独立四核配置，请先按下方顺序撤销，再装菜单。
+4. 按需选择「调度器掩码（可选）」。仅在游戏 Build ID 为 680ae3362fdd13a93848465cf1865e108c89ce09 时使用。IPS32 文件为 29 B。目标位置的同名旧文件会备份。其他子目录有同名 IPS 时停止，请先核实并移走重复补丁。不同名称的 IPS 也可能修改相同位置，请另外核对。
+5. 用「检查补丁」查看文件状态，再重新启动游戏。工具无法自动核对游戏 Build ID 或运行时的核心使用情况。尚未实机验证。
+
+**目标路径**（NPDM 二选一）
+
+    /atmosphere/titles/0100b00b51230000/exefs/main.npdm
+    /atmosphere/contents/0100b00b51230000/exefs/main.npdm
+    /atmosphere/exefs_patches/core4/680ae3362fdd13a93848465cf1865e108c89ce09.ips
+
+**撤销**  先撤销调度器，再撤销四核配置。选中已安装项并按 A 确认。原有文件保存在目标旁的 .core4.bak，校验记录为 .core4.sha256。没有原件时仅移除本工具安装的副本。手动放入的同版文件和菜单自带配置保持不变。
+发生中断或校验异常时请保留所有相关文件，检查 .core4.part、.core4.bak 和校验记录，确认原件后再手动恢复。撤销后若恢复旧调度补丁，请核对兼容性。
+
+## 7.3.0 本地测试版
+
+## MEGATARD v1.1 · Hard 包
+
+在「脚本模组 → 内置模组 → MEGATARD v1.1」确认安装。仅更新工具箱不会改动游戏。先完全退出游戏，备份 update2.rpf、exefs、绑定和设置。适用于旧版 Switch 0100b00b51230000，作者标注构建 6e3e9b3af5746e74b615bd981080c9271bc226620。gtav-nx 的存档功能独立于此菜单。
+
+工具写入 Hard 包的三个原始脚本和 ScriptHookV-NX v1.4.1 Preview 配套文件，保留 subsdk4、runtime.ini、插件及设置。已有不同的 main.npdm 会阻止安装，请保留自定义权限，勿直接覆盖。运行文件被替换前在原位置加 .mg11.序号.bak 后缀备份。手动回退需一并恢复 update2.rpf 与原有运行文件，原来没有的配套文件需移出。恢复官方脚本不会自动移除运行文件。
+
+重启后进入故事模式，默认按 L + 十字键下，选择 Menu Settings → Language → Chinese。自定义组合键优先。上游未完成实机字形验证。详见 [Hard 安装说明](docs/MG11/how%20to%20install.txt) 和 [菜单源码](https://github.com/Geekmaxxer/GTA5NX-MG-Menu)。
+
+Based on ScriptHookV-NX by MEGATARD (@Geekmaxver). Original source: https://github.com/Geekmaxxer/ScriptHookV-NX
+
+新版以[使用说明](使用说明.md)为准。一级菜单移至顶部，按 B 返回顶部，左右选页，A 打开，下进入内容。存档 → 存档转换可读取名称和进度，优先使用 `/switch/gtav-nx/data/user/B13EBABEBABEBABE/545408A7/`，该目录不存在时再扫描其他 profile。首次进入时默认选第一个空槽，转换前备份原文件，并检查其他槽位 header 是否错误指向同一存档。页面提供 gtav-nx 存档查看，也可以只导出。转换器内含密钥。脚本和 DLC 写入增加整包备份和错误回滚，删除 DLC 改为移至回收目录。以下为原版历史说明。
+
 GTA V Switch 移植版（Title ID `0100b00b51230000`）的多功能工具箱 NRO ——
 DLC 管理、脚本 MOD 安装/还原、画质预设、内置模组，一个 .nro 全搞定。
 
@@ -67,7 +105,7 @@ SD卡:/atmosphere/contents/0100b00b51230000/romfs/update/update2.rpf    （约 7
 中英文自动跟随系统语言，兼容手柄与触屏，无需额外界面库。
 
 1. 下载构建产物 `gta5save.nro`，放到 SD 卡 `/switch/`，从 hbmenu 启动。
-2. 在「总览」打开脚本模组、DLC、画质或存档；高级参数与诊断放在「高级工具」。
+2. 在「总览」直接打开脚本模组、DLC、画质、存档、电台或高级工具。
 3. 选择列表项，查看右侧说明；按 A 或点操作栏按钮打开确认，确认后才写入。
 
 | 操作 | 手柄 | 触屏 |
@@ -94,7 +132,7 @@ PC 格式会明确标记；选择后按 A 并确认，自动转换为 Switch 格
 **画质设置**：默认打开预设，默频适用选项排在前面。逐项调整留在内存，点击保存调整写入。
 导入配置扫描 `/switch/gta5save/` 下的 XML。高画质仅适用于极限超频环境，实际帧数取决于设备。
 
-**存档与备份**：进度存档、历史备份、目标槽位都有可见入口。
+**存档与备份**：进度存档、历史备份、目标槽位都有可见入口。转换页面显示来源名称和进度，能查看已发现的 gtav-nx 槽位。选择「转换并安装」会在 `/switch/gtav-nx/data/user/<profile>/545408A7/` 中备份后替换同名槽位。选择「仅转换导出」只生成 `/switch/gta5save/converted/` 文件。
 选择进度存档或备份后，确认框显示目标路径；确认会载入并写入目标槽位。
 写入前备份磁盘上的原存档；同秒备份使用独立目录，备份失败则取消写入。
 切换槽位不会立即覆盖存档。未找到可用目标时禁止写入，先在游戏内创建存档。
@@ -106,7 +144,7 @@ PC 格式会明确标记；选择后按 A 并确认，自动转换为 Switch 格
 
 | 模组 | 作者 | 槽位 |
 |---|---|---|
-| MEGATARD v1.0.5 中文恢复版 | Geekmaxxer（本工具箱恢复中文） | ragemenu |
+| MEGATARD v1.1 | Geekmaxxer | ragemenu |
 | 经典 ragemenu 原版英文 | maritoguionyo | ragemenu |
 | 经典 ragemenu 简体 10月7日版 | maritoguionyo | ragemenu（与上互斥） |
 | 热咖啡+丧尸 | Je11yb0ne/CinnamonCoffee | simple_zombies |

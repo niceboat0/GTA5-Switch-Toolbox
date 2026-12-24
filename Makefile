@@ -11,14 +11,14 @@ include $(DEVKITPRO)/libnx/switch_rules
 
 APP_TITLE   := GTA V Switch Toolbox
 APP_AUTHOR  := niceboat
-APP_VERSION := 7.2.4
+APP_VERSION := 7.3.0
 ICON        := icon.jpg
 
 TARGET		:=	gta5save
 BUILD		:=	build
-SOURCES		:=	source
+SOURCES		:=	source vendor/quickjs
 DATA		:=	data
-INCLUDES	:=	include
+INCLUDES	:=	include vendor/quickjs
 ROMFS		:=	romfs
 
 ARCH	:=	-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
@@ -33,7 +33,7 @@ CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 ASFLAGS	:=	-g $(ARCH)
 LDFLAGS	=	-specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS	:= -lmbedtls -lmbedcrypto -lmbedx509 -lz `$(PREFIX)pkg-config --libs freetype2` -lnx
+LIBS	:= -lmbedtls -lmbedcrypto -lmbedx509 -lz `$(PREFIX)pkg-config --libs freetype2` -lnx -lm
 
 LIBDIRS	:= $(PORTLIBS) $(LIBNX)
 

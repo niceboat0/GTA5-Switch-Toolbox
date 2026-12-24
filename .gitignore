@@ -3,3 +3,8 @@
 *.nro
 *.nacp
 build/
+
+# Local link/debug artifacts
+*.elf
+__pycache__/
+*.pyc

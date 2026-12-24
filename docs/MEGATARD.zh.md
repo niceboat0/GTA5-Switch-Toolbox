@@ -1,3 +1,7 @@
+# 历史版本记录
+
+当前工具箱内置 v1.1，已自带中文。以下补丁仅适用于旧版 v1.0.5。
+
 # MEGATARD v1.0.5 中文恢复
 
 原作者：[Geekmaxxer](https://github.com/Geekmaxxer/GTA5NX-MG-Menu)。原始三文件来自其工具箱分支提交 `a39a86e03e7c26859b1c2274f0fd33453c0da09f`。本工具箱在该版本上恢复中文，属于修改版。

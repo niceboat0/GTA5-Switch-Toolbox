@@ -1,0 +1,35 @@
+MEGATARD MENU v1.1 - INSTALLATION
+ScriptHookV-NX v1.4.1 Preview, catalogue revision 1
+
+Fully close GTA. Back up the current update2.rpf, exefs/subsdk5,
+exefs/main.npdm, bindings/ragemenu.snb and saved settings before updating.
+
+EASY: Copy the included atmosphere and switch folders to the SD root.
+The archive installs at:
+atmosphere/contents/0100b00b51230000/romfs/update/update2.rpf
+
+HARD: Import ragemenu.nsc, achievement_controller.nsc and shop_controller.nsc
+into update2.rpf/switch/levels/gta5/script/script_rel.rpf as normal compressed
+file entries. Do not use resource entries or .pc.nsc files. Then copy the
+included atmosphere and switch folders to the SD root.
+
+BOTH installations require these matched files:
+atmosphere/contents/0100b00b51230000/exefs/main.npdm
+atmosphere/contents/0100b00b51230000/exefs/subsdk5
+switch/gtav-scripthook/bindings/ragemenu.snb
+
+The NPDM grants shared SD access. If yours contains custom permissions,
+preserve it and merge the required SD permissions with the runtime's SD-access
+installer instead of replacing that metadata blindly.
+
+Do not overwrite existing runtime.ini, plugin files or saved settings.
+runtime.ini.example is optional. Keep subsdk4 for a separate Self Radio setup.
+Never remove required DLC content during this menu update.
+
+Fully relaunch GTA, enter Story Mode and open the menu with LB + D-Pad Down
+(or the saved menu combination). Read the v1.1 feature list and combined
+acceptance checklist. The exact revised pair still needs physical testing.
+
+To roll back, fully close GTA and restore the archived menu, runtime and its
+matching binding together. Preserve both the original legacy settings and the
+new namespaced SD catalogue while reviewing a migration problem.

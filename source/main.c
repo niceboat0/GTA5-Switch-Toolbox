@@ -45,10 +45,10 @@
  *   主色 ACCENT 只用于「选中/焦点」；状态用小色点；金色只留「有修改/警告」；红色只留危险。
  *   层级：BG(最深) < SURFACE(卡片) < SURFACE_HI(选中) < HEADER(顶栏) */
 #define C_BG UI_BG
-#define C_HEADER UI_RGB(19,28,37)
+#define C_HEADER UI_PANEL
 #define C_CARD UI_SURFACE
-#define C_CARD_SEL UI_RGB(35,60,61)
-#define C_BORDER      RGB_A(0x1C, 0x24, 0x30)   /* #1C2430 = 卡片色（视觉无边框） */
+#define C_CARD_SEL UI_SELECTED
+#define C_BORDER UI_BORDER
 #define C_BORDER_SEL UI_ACCENT
 #define C_ACCENT UI_ACCENT
 #define C_TEXT UI_TEXT
@@ -57,8 +57,8 @@
 #define C_GOLD UI_WARN
 #define C_RED UI_ERROR
 #define C_BLUE UI_ACCENT
-#define C_ITEM_SEL    RGB_A(0x2E, 0x44, 0x62)   /* = C_CARD_SEL */
-#define C_MODAL_BG UI_RGB(19,28,37)
+#define C_ITEM_SEL UI_SELECTED
+#define C_MODAL_BG UI_PANEL
 
 
 static FT_Library g_ft;
@@ -341,12 +341,12 @@ static void dlc_prog_frame(void) {
     /* 全屏压暗（画一个半透明黑底效果：直接画深色） */
     for (int y = 0; y < FB_HEIGHT; y++) {
         uint32_t *row = fb + (size_t)y * sw;
-        for (int x = 0; x < FB_WIDTH; x++) row[x] = RGB_A(0x0D, 0x10, 0x14);   /* v28e: ABGR 序 */
+        for (int x = 0; x < FB_WIDTH; x++) row[x] = UI_BG;   /* v28e: ABGR 序 */
     }
 
     int bx = 240, by = 250, bw = FB_WIDTH - 480, bh = 200;
-    gfx_rect(fb, bx, by, bw, bh, C_MODAL_BG);
-    gfx_rect_outline(fb, bx, by, bw, bh, 2, C_BORDER_SEL);
+    gfx_rect(fb, bx, by, bw, bh, UI_SURFACE);
+    gfx_rect_outline(fb, bx, by, bw, bh, 1, C_BORDER);
 
     draw_text_c(fb, FB_WIDTH / 2, by + 26, 26, g_dlc_prog_msg, C_ACCENT);
     if (g_dlc_prog_sub[0])
@@ -594,9 +594,7 @@ static const BehaviorField SKILL_BEHAVIORS[8][3][SKILL_BEHAVIOR_CNT] = {
           { {0,0,0,0}, 0, 0, 0, 0, 0 }, { {0,0,0,0}, 0, 0, 0, 0, 0 } },
     },
     /* 8 特殊能力 (不参与重算, 占位) */
-    { { {0,0,0,0}, 0, 0, 0, 0, 0 }, { {0,0,0,0}, 0, 0, 0, 0, 0 }, { {0,0,0,0}, 0, 0, 0, 0, 0 } },
-    { { {0,0,0,0}, 0, 0, 0, 0, 0 }, { {0,0,0,0}, 0, 0, 0, 0, 0 }, { {0,0,0,0}, 0, 0, 0, 0, 0 } },
-    { { {0,0,0,0}, 0, 0, 0, 0, 0 }, { {0,0,0,0}, 0, 0, 0, 0, 0 }, { {0,0,0,0}, 0, 0, 0, 0, 0 } },
+    {0},
 };
 
 /* 行为统计写入上限 (极大值需压过 stats_controller 的隐藏基线/叠加项,
@@ -2962,7 +2960,7 @@ static int dlc_toggle_selected(void) {
         g_dlc_msg_ok = 0;
     }
     g_dlc_dirty = 0;
-    return 0;
+    return g_dlc_msg_ok?0:-1;
 }
 
 /* ★★ 从待导入目录复制一个 dlcpack 到 dlcpacks/，然后注册
@@ -3009,8 +3007,10 @@ static int dlc_copy_tree_ex(const char *src, const char *dst,
                     dlc_prog_frame();     /* ★ 每块都刷（内部限频 20FPS） */
                 }
             }
-            fclose(fi);
-            fclose(fo);
+            int io_fail=ferror(fi) || ferror(fo) || fflush(fo);
+            if(fclose(fi)) io_fail=1;
+            if(fclose(fo)) io_fail=1;
+            if(io_fail) {snprintf(err,errsz,"I/O failure: %s",ent->d_name);closedir(d);return -1;}
             files++;
             if (done && what) {
                 char sub2[192];
@@ -3237,6 +3237,11 @@ static int dlc_import_selected(void) {
                            (const u8 *)g_dlc_etud, g_dlc_etud_len)
            : GC_OK;
 
+    if(v1!=GC_OK || v2!=GC_OK) {
+        dlc_prog_end();
+        dlc_err(TR("注册回读失败 (%d / %d)","Registration verification failed (%d / %d)"),v1,v2);
+        return -1;
+    }
     /* ---- (4) 完整性检查（缺 _hi 会闪退） ---- */
     dlc_prog_set(TR("正在检查完整性", "Checking integrity"), TR("车辆资源是否齐全...", "vehicle resources..."), -1);
     dlc_prog_frame();
@@ -3389,32 +3394,6 @@ static int dlc_hide_hd_selected(void) {
  * ========================================================================= */
 
 /* 递归删除目录：能删就删，删不掉的计入 *failcnt（不中断，继续删下一个） */
-static void dlc_remove_tree(const char *path, int *failcnt) {
-    DIR *d = opendir(path);
-    if (!d) {
-        if (failcnt) (*failcnt)++;
-        return;
-    }
-    struct dirent *ent;
-    while ((ent = readdir(d)) != NULL) {
-        if (ent->d_name[0] == '.') continue;
-        char sub[700];
-        snprintf(sub, sizeof(sub), "%s/%s", path, ent->d_name);
-        struct stat st;
-        if (stat(sub, &st) != 0) continue;
-        if (S_ISDIR(st.st_mode)) {
-            dlc_remove_tree(sub, failcnt);
-        } else {
-            if (remove(sub) != 0) {
-                if (failcnt) (*failcnt)++;
-            }
-        }
-    }
-    closedir(d);
-    if (rmdir(path) != 0) {
-        if (failcnt) (*failcnt)++;
-    }
-}
 
 /* ★ 弹出删除确认（真正动手在 dlc_do_delete，由输入分支在 A 键时调用） */
 static int dlc_delete_selected(void) {
@@ -3449,13 +3428,6 @@ static int dlc_do_delete(void) {
         return rc;
     }
 
-    /* ---- (2) 递归删目录（预存的可能删不掉，统计失败数） ---- */
-    char dir[512];
-    snprintf(dir, sizeof(dir), "%s/%s", DLC_DLCPACKS, name);
-    int fail = 0;
-    dlc_remove_tree(dir, &fail);
-    fsdevCommitDevice("sdmc");
-
     /* ---- (3) 回读校验（确认两处注册确实没了） ---- */
     int v1 = gc_rpf_verify(&g_gc_rpf, &g_dlc_xml_ent,
                            (const u8 *)g_dlc_xml, g_dlc_xml_len);
@@ -3464,24 +3436,24 @@ static int dlc_do_delete(void) {
                            (const u8 *)g_dlc_etud, g_dlc_etud_len)
            : GC_OK;
 
+    if(v1!=GC_OK || v2!=GC_OK || dlc_is_registered(name) || (g_dlc_etud_loaded && dlc_is_mounted(name))) {
+        dlc_err(TR("注销回读失败，保留目录","Unregister verification failed, folder retained"));return -1;
+    }
+    char dir[512],trash[512];struct stat st;
+    mkdir("sdmc:/switch/gta5save",0777);
+    mkdir("sdmc:/switch/gta5save/trash",0777);
+    snprintf(dir,sizeof(dir),"%s/%s",DLC_DLCPACKS,name);
+    snprintf(trash,sizeof(trash),"sdmc:/switch/gta5save/trash/%s-%llu",name,(unsigned long long)svcGetSystemTick());
+    if(!stat(trash,&st) || errno!=ENOENT || rename(dir,trash)) {
+        dlc_err(TR("移至回收目录失败","Cannot move to trash"));return -1;
+    }
     /* ---- (4) 刷新列表（选中项后移，别悬空） ---- */
     dlc_scan_dlcpacks();
     dlc_refresh_registered();
     dlc_scan_src();
     if (g_dlc_sel >= g_dlc_count) g_dlc_sel = g_dlc_count > 0 ? g_dlc_count - 1 : 0;
 
-    if (fail > 0) {
-        /* 🚨 SD 卡权限限制：预存文件删不掉是正常的，注册已注销 */
-        dlc_err(TR("[v] %s 已注销（校验 %s/%s），但 %d 个文件/子目录删不掉（SD 卡权限限制），请用电脑删除：%s",
-           "[v] %s unregistered (verify %s/%s), but %d files/subdirs undeletable (SD permission limit), remove from PC: %s"),
-                name, v1 == GC_OK ? "OK" : TR("失败", "FAIL"), v2 == GC_OK ? "OK" : TR("失败", "FAIL"),
-                fail, dir);
-        return -1;
-    }
-    dlc_msg(TR("[v] %s 已彻底删除（注销两处注册 + 清空目录，校验 %s/%s）",
-           "[v] %s fully deleted (unregistered + dir emptied, verify %s/%s)"),
-            name, v1 == GC_OK ? "OK" : TR("失败", "FAIL"), v2 == GC_OK ? "OK" : TR("失败", "FAIL"));
-    g_dlc_msg_ok = (v1 == GC_OK && v2 == GC_OK) ? 1 : 0;
+    dlc_msg(TR("已移至 %s","Moved to %s"),trash);
     return 0;
 }
 
@@ -4056,7 +4028,7 @@ int main(int argc, char **argv) {
             g_touch.count?(int)g_touch.touches[0].x:0,g_touch.count?(int)g_touch.touches[0].y:0);
         int touch_changed=gesture.changed;
         if(keys && g_touch.count) {g_ui_touch.active=-1;gesture.tap=0;}
-        if(gesture.report_lines && g_ui_dialog==2) {
+        if(gesture.report_lines && g_ui_dialog) {
             g_ui_report_scroll+=gesture.report_lines;
             if(g_ui_report_scroll<0)g_ui_report_scroll=0;
             if(g_ui_report_scroll>g_ui_report_max)g_ui_report_scroll=g_ui_report_max;
@@ -4066,7 +4038,7 @@ int main(int argc, char **argv) {
             if(hi>=0) {UiEvent e={g_hot[hi].action,g_hot[hi].param};modern_execute(e,0);touch_changed=1;}
         }
         if(!touched) {
-            if(g_ui_dialog==2) {
+            if(g_ui_dialog) {
                 if(keys&UI_UP) {if(g_ui_report_scroll>0) g_ui_report_scroll--;}
                 if(keys&UI_DOWN) {
                     if(g_ui_report_scroll<g_ui_report_max) g_ui_report_scroll++;

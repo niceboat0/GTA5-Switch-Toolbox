@@ -64,8 +64,9 @@ static int dlc_xml_add(const char *name) {(void)name;registrations++;return 0;}
 static int dlc_etud_add(const char *name) {(void)name;registrations++;return 0;}
 static int dlc_save_dlclist(void) {game_writes++;return 0;}
 static int dlc_save_etud(void) {game_writes++;return 0;}
+static int readback_error;
 static int gc_rpf_verify(const int *archive,const int *entry,const u8 *data,size_t n) {
-    (void)archive;(void)entry;assert(data && n);return 0;
+    (void)archive;(void)entry;assert(data && n);return readback_error;
 }
 static void dlc_check_integrity(const char *name,char *out,size_t cap) {(void)name;(void)cap;out[0]=0;}
 static void dlc_scan_dlcpacks(void) {}
@@ -104,6 +105,12 @@ int main(void) {
     assert(registrations==4 && game_writes==4 && copies==3 && !progress_open);
     select_pack("compressed");assert(dlc_import_selected()<0 && !g_dlc_msg_ok);
     assert(registrations==4 && game_writes==4 && copies==4 && !progress_open);
+    /* Some mods keep opaque/compressed data under a .rpf name. Traversal has
+       always tolerated that, while allocation and I/O failures must propagate. */
+    select_pack("opaque");assert(dlc_import_selected()==0 && g_dlc_msg_ok);
+    assert(registrations==6 && game_writes==6 && copies==5 && !progress_open);
+    readback_error=-1;
+    select_pack("pc");assert(dlc_import_selected()<0 && !g_dlc_msg_ok && !progress_open);
     puts("DLC PC/Switch A actions, source preservation, real conversion and validation-before-registration passed.");
     return 0;
 }
@@ -126,7 +133,8 @@ def test(root,out,zlib_source):
     out.mkdir(parents=True,exist_ok=True)
     inner=flat_rpf([('tr22.yft',b'base model',False),('tr22_hi.yft',b'high model',False),('tr22.ytd',b'texture',False)])
     fixtures={'pc':platform_rpf('x64',inner),'switch':platform_rpf('switch',flat_rpf([('tr22.nft',b'base model',False)])),
-              'invalid':b'not a valid RPF','no-platform':inner,'compressed':platform_rpf('x64',inner,True)}
+              'invalid':b'not a valid RPF','no-platform':inner,'compressed':platform_rpf('x64',inner,True),
+              'opaque':platform_rpf('x64',b'opaque nested payload, not RPF7')}
     for name,data in fixtures.items():
         folder=out/'imports'/name;folder.mkdir(parents=True,exist_ok=True);(folder/'dlc.rpf').write_bytes(data)
     (out/'installed').mkdir(exist_ok=True)
@@ -152,6 +160,10 @@ def test(root,out,zlib_source):
     names=converted[16+ec*16:16+ec*16+nl];assert b'switch\0' in names and b'x64\0' not in names
     q=struct.unpack_from('<Q',converted,48)[0];nested=read_flat(converted[((q>>40)&0x7fffff)*512:])
     assert nested=={'tr22.nft':b'base model','tr22_hi.nft':b'high model','tr22.ntd':b'texture'}
+    opaque=(out/'installed/opaque/dlc.rpf').read_bytes();ec,nl=struct.unpack_from('<II',opaque,4)
+    assert b'switch\0' in opaque[16+ec*16:16+ec*16+nl]
+    off=((struct.unpack_from('<Q',opaque,48)[0]>>40)&0x7fffff)*512
+    assert opaque[off:off+len(b'opaque nested payload, not RPF7')]==b'opaque nested payload, not RPF7'
     record={'passed':True,'pc_A_enabled':True,'switch_A_enabled':True,'invalid_A_disabled':True,'source_bytes_unchanged':True,
             'real_rpf_conversion_verified':True,'failed_conversion_not_registered':True,'console_verified':False}
     (out/'dlc-import-tests.json').write_text(json.dumps(record,indent=2))

@@ -916,7 +916,7 @@ int gc_script_restore_stock(const char *entry_name, char *err, size_t errsz) {
 /* ========================================================================= */
 /* ★ v6.2: 内置模组 —— 打进 NRO romfs，一键安装，免插卡拷文件                 */
 /* ========================================================================= */
-/* MEGATARD v1.0.5 bundles the author's current three-file deployment:
+/* MEGATARD v1.1 bundles the author's current three-file deployment:
  * ragemenu.nsc, achievement_controller.nsc and shop_controller.nsc.
  * Classic ragemenu uses its original loader and restores stock shop_controller.
  *
@@ -974,9 +974,9 @@ typedef struct {
 } GcBuiltinModDef;
 
 static const GcBuiltinModDef S_MODS[] = {
-    { "megatard",  "MEGATARD v1.0.5 中文恢复版", "MEGATARD v1.0.5 (Chinese restored)", "Geekmaxxer",
-      "Settings → Language 选择 Chinese / 简体中文，按 A 保存；替换经典版",
-      "Settings > Language > Chinese / 简体中文, A to save; replaces Classic ragemenu",
+    { "megatard",  "MEGATARD v1.1", "MEGATARD v1.1", "Geekmaxxer",
+      "旧版 Switch 专用 · 含 ScriptHookV-NX 1.4.1 Preview。L + 十字键下打开，Menu Settings → Language 选择中文。",
+      "Legacy Switch only. Includes ScriptHookV-NX 1.4.1 Preview. L + Down opens the menu.",
       MF_MEGATARD,  MF_N(MF_MEGATARD) },
     { "classic",   "经典 ragemenu 简体 10月7日版", "Classic ragemenu Oct 7 (ZH)", "maritoguionyo",
       "替换英文版 / MEGATARD，并恢复官方 shop_controller",
@@ -1036,7 +1036,9 @@ int gc_script_builtin_install(int i, char *err, size_t errsz) {
             return GC_SCRIPT_ERR_READ;
         }
         fclose(tf);
-
+    }
+    for (int k = 0; k < m->n; k++) {
+        const GcModFile *mf = &m->files[k];
         char sub[224]; sub[0] = 0;
         int rc = gc_script_install(mf->src, mf->entry, sub, sizeof(sub));
         if (rc != GC_SCRIPT_OK) {

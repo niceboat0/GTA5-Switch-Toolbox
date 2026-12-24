@@ -1,5 +1,23 @@
 # GTA5-Switch-Toolbox
 
+Bundled MEGATARD v1.1 Hard for legacy Switch only. Reinstall from Script mods after closing the game. Includes three scripts and the matched binding and runtime. A different main.npdm blocks installation. Older version notes below are historical.
+
+Based on ScriptHookV-NX by MEGATARD (@Geekmaxver). Original source: https://github.com/Geekmaxxer/ScriptHookV-NX
+
+
+## Navigation
+
+Choose any of the six tools on the home screen with the D-pad and A or tap its card. Use L / R to change pages, B for the top bar and Down to enter the page. From the first row press Up to reach the tabs. X switches between the list and action buttons. Scroll through long dialogs before pressing A to confirm or B to cancel.
+
+## Advanced tools → 4-core patches
+
+Both files from core4_only.zip are bundled. Close GTA, check the selected directory (contents for current Atmosphère or titles for legacy setups), then enable the required NPDM. MEGATARD v1.1 Hard already enables the fourth core. Install the menu first if using both. Unrecognized NPDM files are protected.
+Only use the optional scheduler for build 680ae3362fdd13a93848465cf1865e108c89ce09. Review duplicate IPS files in other folders. Check the file status and relaunch GTA. Undo the scheduler before the NPDM. Preserve adjacent .core4.bak and .core4.sha256 files for recovery. No physical Switch verification or automatic game build detection.
+
+## 7.3.0 local test build
+
+Press B for the top menu, left/right to select a page, A to open and down to enter. Saves > Convert to NX prefers `/switch/gtav-nx/data/user/B13EBABEBABEBABE/545408A7/`, then scans other profiles if it is absent. The first empty slot is selected on entry. Before installation, existing files are backed up and headers in other slots are checked for stale references that could show the same save twice. Use View gtav-nx saves to inspect detected slots, titles, progress and file sizes. Export only writes `/switch/gta5save/converted/` without touching the game profile. The build includes keys. Back up the profile before writing. RPF edits now use verified backups. Removed DLC goes to `/switch/gta5save/trash/`. The earlier notes follow.
+
 A multi-purpose toolbox NRO for the GTA V Switch homebrew port (Title ID `0100b00b51230000`) —
 DLC management, script MOD install/restore, graphics presets and builtin mods, all in one .nro.
 
@@ -74,10 +92,17 @@ in memory until Save changes. Import XML scans `/switch/gta5save/`. High graphic
 extreme overclocking; actual performance depends on the device.
 
 **Saves & backups:** Story saves, historical backups and the target slot are visible categories.
+The conversion page shows the source filename, title and progress when those fields are present.
 The confirmation shows the target path. Confirming loads and writes the selected save after
 backing up the actual on-disk target. Backups within the same second use separate folders;
 backup failures cancel the write. Switching slots does not immediately overwrite a save.
 Writing is disabled without a readable target; create an in-game save first.
+
+For gtav-nx, the converter scans `/switch/gtav-nx/data/user/` for a profile containing
+`545408A7`. **Convert and install** writes the selected slot and keeps the old body and
+header under `/switch/gta5save/nx-backups/`. **View gtav-nx saves** lists detected slots,
+titles, progress and sizes. **Export only** regenerates `/switch/gta5save/converted/`
+without changing the gtav-nx profile. Exit gtav-nx before installing a replacement.
 
 **Advanced:** Manual gameconfig parameters, original defaults, diagnostics and read-back verification.
 Writes and restoration require confirmation. Reports scroll with Up/Down.
@@ -87,7 +112,7 @@ Exiting with + does not automatically write unsaved changes.
 
 | Mod | Author | Slot |
 |---|---|---|
-| MEGATARD v1.0.5 (Chinese restored) | Geekmaxxer | ragemenu |
+| MEGATARD v1.1 | Geekmaxxer | ragemenu |
 | Classic ragemenu v13 (ZH) | maritoguionyo | ragemenu (mutually exclusive with the above) |
 | Hot Coffee + Zombies | Je11yb0ne/CinnamonCoffee | simple_zombies |
 | Hot Coffee (no zombies) | Je11yb0ne/CinnamonCoffee | simple_zombies (mutually exclusive with the above) |

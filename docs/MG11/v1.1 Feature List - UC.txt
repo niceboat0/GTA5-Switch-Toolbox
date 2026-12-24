@@ -1,0 +1,1043 @@
+MEGATARD MENU - FEATURE LIST (v1.1)
+Runtime bundle: ScriptHookV-NX v1.4.1 Preview.
+Made by @Geekmaxxer | Open: LB + D-Pad Down | Back: B | Select: A | Move: D-Pad | Change value: Left/Right | Jump to top of page: R3 (right stick click)
+
+HOW TO READ THIS LIST
+
+- Order below matches the menu on screen, top to bottom.
+- ON/OFF = toggle with A. APPLY = press A once. OPEN = opens a submenu. < value > = Left/Right.
+- Every row shows a one-line help description in-game below the list.
+- "Hardware tested" is only ever claimed where it actually happened. See the bottom section.
+
+HOME (8 categories)
+1. Player Settings (27 rows, 28 when Auto Save is on)
+2. Weapon Options (11 features)
+3. Wanted Level (6 features)
+4. Vehicle Settings (28 rows + LS Customs with 6 sub-pages + spawner / neon / vehicle control / chauffeur)
+5. World and Weather (17 rows + Time & Weather / World Mayhem submenus)
+6. Teleport Options (14 rows + 19 store rows + 56 location rows)
+7. Misc Options (15 rows + Police Spawner submenu + 94-entry Police Weapon List)
+8. Menu Settings (12 rows, 13 when RGB, including 8-Language Switcher + Console Sync / Object Spooner / Custom NSC Loader / ScriptHookV-NX Plugins / Persistent Settings / Credits)
+
+--------------------------------------------------
+1. PLAYER SETTINGS (27 rows, 28 when Auto Save is on)
+--------------------------------------------------
+0. Portable Radio - OPEN. 5-row submenu: Current Station (read-only live display of active station), Portable Radio ON/OFF, Previous Station (displays previous station name), Next Station (displays next station name), Skip Track. Dynamically queries the player's active radio wheel across 26 base and DLC radio stations (Self Radio support is a separate subsdk4 installation).
+1. God Mode - ON/OFF. Only forces invincible while ON, so missions and cutscenes still work.
+2. Heal + Armour - APPLY. Full health and 100 armour.
+3. Invisible Player - ON/OFF.
+4. PED Changer - OPEN. Includes "Custom Story PEDs" at row 0 (112 named story characters with dynamic protagonist filtering, PED Search, Random PED, and 760-model picker for cutscenes & gameplay) + 760-model player catalog + keyboard search + Random PED apply. Saves per character slot.
+5. Outfit Customization - OPEN. 21 slots. Left/Right = drawable, A = texture.
+6. Bodyguards - OPEN. 10-row submenu (11 when TP Distance is visible), 128 guards max per session. Spawn, Model selector, Weapon selector < Pistol / SMG / Rifle / Shotgun / MG >, Formation selector < Circle / Line / Wedge >, Follow Player ON/OFF, Allow in Vehicle ON/OFF (guards board all available passenger seats when the player enters a vehicle, and exit when the player exits), TP When Too Far ON/OFF, TP Distance < value > (meters threshold, 10-500m, Left/Right by 1 or press A for keyboard input, default 50m; warps directly into open car seats or player vicinity), Guard Blips ON/OFF, God Mode ON/OFF, Dismiss All Guards.
+7. Attacker - OPEN. 6-row submenu: Spawn, Attacker PED, Weapon < Pistol / SMG / Rifle / Shotgun >,
+   Rage Mode ON/OFF (OFF = attacks only you, ON = hates everything within 100m), God Mode ON/OFF, Dismiss All.
+   The rage relationship-table entries are now restored when rage is switched off or the attackers are dismissed,
+   instead of being left GRUDGE against civmales/civfemales/cops for the rest of the session.
+8. No-Clip - ON/OFF. Stick moves, Y up, B down.
+9. FreeCam - ON/OFF. Invisible first-person fly.
+10. Unlimited Oxygen - ON/OFF.
+11. Unlimited Ability - ON/OFF.
+12. Fast Run - ON/OFF.
+13. Fast Swim - ON/OFF.
+14. Super Jump - ON/OFF.
+15. Disable Ragdoll - ON/OFF.
+16. Infinite Parachute - ON/OFF.
+17. Cash Balance - < value >. Left/Right adjusts by $10,000. A opens keyboard entry.
+18. Apply Cash Balance - APPLY.
+19. Explosive Melee - ON/OFF.
+20. Super Punch - ON/OFF. Launches the closest ped/vehicle on a melee hit. One launch per 150ms.
+21. Drunk Mode - ON/OFF.
+22. Clear Damage / Blood - APPLY.
+23. Suicide - APPLY.
+24. Access Restricted Areas - ON/OFF. Director Mode equivalent: clears Switch restricted-area trespassing bits, writes this script's name across areas 1..8 via ScriptHookV-NX global access, and stops Fort Zancudo / Bolingbroke Prison alarms.
+25. Character Animation - < None / The Bird / Rock / Salute / Jerk / Blow Kiss / Air Thrusting / Thumbs Up / Jazz Hands / Air Guitar / Wave / Surrender / Shush / Photography / DJ / Air Synth >. Left/Right picks an animation; press A to start an infinite loop until physical player movement (or vehicle/ragdoll/noclip/death/cutscene), with male/female celebration DLC fallbacks.
+26. Auto Save - ON/OFF. Silent timer-driven save; respects the game's own autosave and never fires mid-mission.
+27. Auto Save Interval - number. Only shown while Auto Save is ON. Left/Right by 1, A for the keyboard, 0-120.
+
+Removed in v0.9.6: Stat Manager (row 6, 9-row submenu: Max All Stats + Stamina / Strength / Lung Capacity / Flying / Shooting / Stealth / Driving / Special). On this port only the Special ability key could actually be written - the other seven never took the write in any lane (int, float, or int with the assert disabled), confirmed in-game. The submenu was dropped rather than left in the menu looking functional, which is also why every row below it moved up by one. See the v0.9.6 notes at the bottom.
+
+--------------------------------------------------
+2. WEAPON OPTIONS (11 features)
+--------------------------------------------------
+0. Give All Weapons - APPLY.
+1. Give Weapon - < 93 weapons by name >. Left/Right to pick, A to give.
+2. Infinite Ammo - ON/OFF.
+3. Infinite Clip - ON/OFF.
+4. Refill All Ammo - APPLY.
+5. Weapon Upgrades - OPEN. 7 rows for the held weapon.
+6. Explosive Bullets - ON/OFF.
+7. Fire Bullets - ON/OFF. Incendiary ammunition.
+8. Special Gun - < OFF / Gravity Gun / Teleport Gun / Delete Gun / Airstrike Gun / Vehicle Gun / Force Gun / PED Gun >.
+   - Gravity Gun: aim (ZL/LT) to grab and hold any ped, vehicle, or object in front of your camera; pull trigger (ZR/RT) to launch it forward at high speed.
+   - Teleport Gun: teleports you (or your occupied vehicle) directly to bullet impact coordinates.
+   - Delete Gun: deletes any targeted or impacted ped, vehicle, or object (never deletes the player or player's current vehicle).
+   - Airstrike Gun: rains 5 staggered rocket/tank-shell explosions from 45m above your bullet impact.
+   - Vehicle Gun: launches random ambient vehicles forward from your muzzle in a bounded 8-slot ring-buffer.
+   - Force Gun: ragdolls peds and blasts peds, vehicles, and props away from your bullet impact or aim ray.
+   - PED Gun: launches random ambient peds forward from your muzzle in a bounded 8-slot ring-buffer.
+9. Remove Current Weapon - APPLY.
+10. Remove All Weapons - APPLY.
+
+Removed in v0.8.6: Fired Asset selector (Random Cars / Animals / Peds / Aircraft / Boats / Bikes). It changed value but spawned nothing on Switch streaming, so the dead row was removed. Special Gun Modes (row 8) now implements a proper async streaming ring-buffer for Vehicle Gun and PED Gun alongside Gravity, Teleport, Delete, Airstrike, and Force Gun modes. No Rapid Snowballs row exists in this build.
+
+--------------------------------------------------
+3. WANTED LEVEL (6 features)
+--------------------------------------------------
+0. Never Wanted - ON/OFF. Clears the wanted level every frame while ON.
+1. Clear Wanted Level - APPLY.
+2. Wanted Level - < 1..5 >, applied on change.
+3. Police Ignore Player - ON/OFF.
+4. Dispatch Services - ON/OFF.
+5. Civilian Reports - ON/OFF.
+--------------------------------------------------
+4. VEHICLE SETTINGS (28 rows + LS Customs with 6 sub-pages)
+--------------------------------------------------
+0. Vehicle Spawner - OPEN. 12 rows: Spawn Selected, Saved Vehicles (up to 16 custom cars), Spawn by Model Name, Vehicle Type (Category), Vehicle List (OPEN submenu), Count, Maxed, Formation, Facing, Delete Previous, Delete All, TP Into.
+   teleport-into, model search. The preview car is cleaned up when the menu closes.
+1. LS Customs - OPEN. See the full LS Customs section below.
+2. Neon Animation - OPEN. Requires a vehicle.
+3. Vehicle Control - OPEN. 17 rows: Doors (All Open/Closed), Door picker, Open/Close/Break Selected Door, Windows (All Down/Up), Window picker, Roll Selected Down/Up, Pop Front Windscreen, Engine, Interior Light, Hazards, Convertible Roof, Seat Switch, Dirt Level and Wash.
+4. Vehicle God Mode - ON/OFF.
+5. Repair Vehicle - APPLY.
+6. Max All Upgrades - APPLY.
+7. Always Max Upgrades - ON/OFF. Re-applies once per newly entered vehicle.
+8. Acceleration Speed - 0.05x to 999x; Normal at 1x. Left/Right changes by 0.05; A opens five-character entry. High-speed torque protection remains active.
+9. Tyre Grip Strength - 0.05 to 999, Normal at 1.00. Same numeric controls as Acceleration Speed. Below Normal selects lower-grip tyre levels on cars; above Normal assists lateral grip on grounded driver-controlled cars/bikes. Not a literal handling-data multiplier.
+10. God Mode Tow-Hook - ON/OFF. Handle is validated before use.
+11. Turbo - ON/OFF.
+12. Bulletproof Tyres - ON/OFF. Same setting as "Tyres Can Burst" on the Wheels & Tyres page;
+    switching this OFF hands the tyres back to that row.
+13. Flip Vehicle - APPLY.
+14. Quick Entry/Exit - ON/OFF.
+15. Enter Personal Vehicle - APPLY.
+16. Bring Personal Vehicle - APPLY.
+17. Horn Boost - ON/OFF.
+18. Auto Repair - ON/OFF.
+19. Cargo Doors - APPLY.
+20. Lock Doors - ON/OFF.
+21. Seatbelt / Anti-Eject - ON/OFF.
+22. Destroy Engine - APPLY.
+23. Speedometer - ON/OFF.
+24. Speed Unit - < MPH / KMPH >.
+25. Chauffeur - OPEN / ACTIVE. Hires an NPC driver who drives you to your waypoint (or cruises
+    when there is none). See the Chauffeur section below.
+26. Cruise Control - ON/OFF. Maintains your exact vehicle speed when you release the gas until you
+    press brake or gas again to slow down or speed up.
+27. Silent Sirens (Hold R3) - ON/OFF (default OFF). When ON, holding R3 in an emergency vehicle mutes
+    siren sound while keeping the emergency lightbar and traffic yielding active; switching OFF
+    immediately unmutes any active emergency vehicle and leaves R3 completely free for other mods.
+
+--------------------------------------------------
+CHAUFFEUR (new) - 8 rows + 3 sub-pages
+--------------------------------------------------
+0. Spawn Car & TP In - APPLY. Creates the black car with a driver already in the seat and puts the
+   player in the front passenger seat. Pressing it again replaces the existing chauffeur instead of
+   spawning a second one.
+1. Driver PED - OPEN. Search by name, Random PED, or pick from the 760-model catalog (762 rows).
+   Default driver is S_M_M_BOUNCER_01.
+2. Vehicle - OPEN. 14 base-game cars: Granger (default), Cavalcade, Cavalcade 2, Baller 2, Patriot,
+   Rocoto, Seminole, Landstalker, Dubsta, Stretch Limo, Schafter 2, Washington, Felon, Oracle.
+   Every one is spawned black on black.
+   - Why not a Suburban: SUBURBAN is not a model in this port's MODEL_NAMES enum at all. GRANGER is
+     the black federal SUV that stands in for it.
+3. Driving Style - < Normal / Rushed / Aggressive >. Re-issues the drive task immediately, so the car changes
+   behaviour the moment you move it. Aggressive drives at 40.0 m/s and ignores peds, cars, lights, and lanes.
+4. Ignore Traffic Lights - ON/OFF. Only affects Normal - Normal is the mode that stops at red
+   lights. Rushed and Aggressive already run them (see below), so the row is honestly a no-op there.
+5. Driver God Mode - ON/OFF. The driver only; the car is not made invincible.
+6. Bulletproof Tires - ON/OFF. The chauffeur car's tyres only - this is not the same setting as the
+   Vehicle Settings row 12 / Wheels & Tyres "Tyres Can Burst" pair, which act on the car you are in.
+7. Armed Driver - < weapon > / OFF. Opens the Armed Driver page: row 0 arms or disarms him, rows 1+
+   are the menu's own weapon list. Green when armed, red when off.
+
+Armed Driver sub-page (94 rows): row 0 = Armed Driver ON/OFF, rows 1-93 = the same 93-weapon list
+the Weapon Options tab uses.
+
+How it drives - this is not invented, it is Rockstar's own taxi driver:
+- The two driving-mode flag sets are the stock taxiDrivingModeStandard and taxiDrivingModeHurry read
+  out of this build's own dev source (taxiService.sc), and the 12.0 / 25.0 cruise speeds are that
+  file's TAXI_SPEED_NORMAL / TAXI_SPEED_FAST. Normal stops at lights; Rushed swaps in
+  DF_SwerveAroundAllCars and DF_UseShortCutLinks and drops DF_StopAtLights, which is exactly why a
+  rushed taxi runs the lights.
+- With a waypoint set, the chauffeur uses TASK_VEHICLE_DRIVE_TO_COORD to your map marker; with no
+  waypoint he uses TASK_VEHICLE_DRIVE_WANDER to drive around. The task is only re-issued when he
+  does not already have one, so the car cannot stutter.
+- He is given SET_DRIVER_ABILITY 0.5 and SET_DRIVER_AGGRESSIVENESS 0.5 - the same numbers the game's
+  own taxi dispatcher applies.
+- The chauffeur and his car are kept even after you close the menu, so he keeps driving while you
+  browse. The car is deleted and forgotten if he dies, if the car is destroyed, or when you spawn a
+  replacement.
+
+Known limits, stated up front:
+- "Armed Driver" needs a target to shoot at. He engages the nearest ped within 40 m of the car, and
+  he will not shoot at anyone already in his own car. There is no "shoot at nothing".
+- Not every weapon behaves from a driver's seat. One-handed guns (pistols, SMGs, the sawed-off) aim
+  and fire properly; two-handed rifles are offered too but may do nothing.
+- The chauffeur's settings are not saved by Persistent Settings. They last for the session.
+- Because the passenger seat is where the player sits, LS Customs and the Vehicle Control page act
+  on the chauffeur car while you are riding in it. That is the intended reading, not a bug.
+
+--------------------------------------------------
+LS CUSTOMS - 30 rows + 6 sub-pages
+--------------------------------------------------
+
+WHY THE INTERIOR ROWS NEVER WORKED BEFORE v0.9.9
+Every LS Customs write path used to run SET_VEHICLE_MOD_KIT(vehicle, 0) before touching a slot.
+Kit 0 is the STOCK kit - the same normalisation the game's own scripts apply to a stock car. A car
+whose interior, hydraulics, chassis 2-5, trunk, engine bay and door slots live in an add-on kit
+therefore reported GET_NUM_VEHICLE_MODS == 0 for exactly those slots while kit 0 was active. The
+rows were not broken: they were reading the wrong kit, so every interior slot said "NOT AVAILABLE"
+no matter which car was used.
+
+v0.9.9 fixes this two ways, and both are visible in the menu:
+  - SYNC reads the car's OWN kit (GET_VEHICLE_MOD_KIT / GET_NUM_MOD_KITS) instead of asserting 0.
+  - Every mod write goes through one helper that starts from the selected kit and, if that kit has
+    no variants for the slot being written AND the car has more than one kit, searches for the kit
+    that does. A car with a single kit behaves exactly as it did before.
+
+ROW-BY-ROW (30 rows)
+0.  Max All Available Mods - APPLY. Maxes every non-toggle slot in the active kit.
+1.  Return To Stock - APPLY. Removes every mod, resets paints/tint/wheels/neon.
+2.  Mod Slot - < 43 named slots > (Spoiler ... Right Door). Left/Right re-reads the slot's value.
+3.  Selected Variant - < Stock / variant number >. NOT AVAILABLE means this kit has no variants.
+4.  Available Variants - read-only count for the selected slot.
+5.  Primary Paint - < 27 colours >.
+6.  Secondary Paint - < 27 colours >.
+7.  Pearlescent Paint - < 27 colours >.
+8.  Wheel Colour - < 27 colours >.
+9.  Wheel Type - < Sport ... Supermod 5 >. NEW in v0.9.9: the range was 0-9 and is now the full
+    MOD_WHEEL_TYPE range 0-12, so Supermod 3, 4 and 5 are reachable for the first time. A and
+    Left/Right both walk the same 13 families - pressing A used to stop at Supermod 2.
+10. Turbo - ON/OFF.
+11. Xenon Lights - ON/OFF.
+12. Xenon Colour - < 13 colours >.
+13. Neon Kit - ON/OFF. All four tubes.
+14. Neon Colour - < 13 colours >.
+15. Window Tint - < Stock / Limo / Light Smoke / Dark Smoke / Pure Black / Green / Light Green >.
+16. License Plate Style - < Blue on White 1 / Blue on White 2 / Blue on White 3 / Yellow on Blue /
+    Yellow on Black / North Yankton / eCola / Sprunk / Las Venturas / Liberty City / LS Car Meet /
+    LS Panic / LS Pounders > (13 plate styles). Left/Right or A applies immediately.
+17. Plate Text - opens the keyboard (8 characters).
+18. Apply Plate Text - APPLY.
+19. Clear Selected Slot - APPLY. Now clears the slot in the kit that actually holds it.
+20. Mod Kit - < Kit 1 / Kit 2 / Kit 3 / Kit 4 / Kit 5+ >. NEW. Left/Right switches the kit the menu
+    writes to and immediately re-reads every count and name on the page. A does the same thing.
+    This is the manual override on top of the automatic kit search described above.
+21. Mod Kit Type - read-only. Standard / Sport / SUV / Special, as the game reports it.
+22. Mod Kit Count - read-only. "Stock Kit Only" means this car has no add-on kit, so the lowrider
+    slots genuinely do not exist on it - that is information, not a failure.
+23. Hydraulics & Bounce - OPEN.
+24. Lowrider Interior - OPEN.
+25. Wheels & Tyres - OPEN.
+26. Extras & Livery - OPEN.
+27. Bennys & Lowriders - OPEN. See the Bennys & Lowriders section below.
+28. Convert To Custom - APPLY. Converts the car you are sitting in into its Benny's custom variant,
+    keeping the paint and the wheels. Refused - with the reason shown on the row - if this car has
+    no verified variant, if the target model is not in this build, or if the swap fails. The car you
+    are in is only removed once you are confirmed to be in the replacement.
+29. Vehicle Support Check - OPEN. Green when the car you are in can take hydraulics, red when it
+    cannot. See the Vehicle Support Check section below.
+
+WHY ROWS 27-29 EXIST (added after the first v0.9.9 pass)
+The kit fix above makes the lowrider slots work, but it cannot make them exist. A car carries
+hydraulic and lowrider mod data only if it is a "supermod" build of a base car - what Rockstar sells
+at Benny's. On the plain car TOGGLE_VEHICLE_MOD for the hydraulic kit writes a flag the car has no
+mod for, SET_CAN_USE_HYDRAULICS only sets a "may use" gate, and the stance rows write raise factors
+to wheels that have no hydraulic suspension. Every hydraulics row was therefore a silent no-op on a
+stock car, and nothing on the page said so - the kit row simply flipped back to OFF on the next sync,
+which read as a broken row.
+Rows 27-29 close that gap: 27 lists the cars that do work, 28 converts the car you are already in,
+and 29 tells you which case you are in. The Hydraulics page also now refuses its own action rows on a
+car that cannot take them and shows "< Not Supported >" on the kit row, rather than appearing to
+accept a toggle that cannot happen.
+--------------------------------------------------
+LS CUSTOMS > HYDRAULICS & BOUNCE (19 rows)
+--------------------------------------------------
+Fits and drives the hydraulic suspension. Uses SET_CAN_USE_HYDRAULICS,
+SET_HYDRAULIC_VEHICLE_STATE, SET_HYDRAULIC_WHEEL_STATE, SET_HYDRAULIC_SUSPENSION_RAISE_FACTOR,
+SET_HYDRAULICS_CONTROL and SET_REDUCED_SUSPENSION_FORCE - the same natives the game's own scripts
+use for the front-up / rear-up hydraulics cheats. Raise factors always stay inside 0.0-1.0.
+
+0.  Hydraulics Kit - ON/OFF. Fits or removes MOD_TOGGLE_HYDRAULICS and sets the "may use" gate.
+    Shows "< Not Supported >" and refuses to toggle on a car with no hydraulic mod data, instead of
+    flipping ON and silently reverting on the next sync.
+1.  Hydraulic Level - < Stock / Level 1..7+ >, applied on change. "None on this car" means the
+    active kit has no MOD_HYDRO variants at all.
+2.  Player Control - ON/OFF. Raise/lower with the game's own hydraulics controls.
+3.  Stance Preset - < Stock Height / Slammed / Max High / Bouncy / Free / Front Up / Rear Up /
+    Lean Left / Lean Right >. Applies as you move it, so you can flip through and watch the car.
+4.  Apply Stance Preset - APPLY. Re-sends the chosen preset.
+5.  Front Axle Height - < 0% .. 100% > in 5% steps, applied on change.
+6.  Rear Axle Height - < 0% .. 100% > in 5% steps, applied on change.
+7.  Mid Left Height - < 0% .. 100% >. Only six-wheel cars have a mid pair; harmless elsewhere.
+8.  Mid Right Height - < 0% .. 100% >.
+9.  Apply All Heights - APPLY. Writes all four height sliders at once.
+10. Single Wheel - < Front Left / Front Right / Mid Left / Mid Right / Rear Left / Rear Right >.
+11. Wheel Height - < 0% .. 100% >, applied on change.
+12. Wheel State - < Free / Locked / Bounce >, applied on change.
+13. Wheel Raise Speed - < 0.1x .. 2.0x > in 0.1 steps.
+14. Apply To Wheel - APPLY. Sends height + state + speed for the selected wheel.
+15. Hold Stance - ON/OFF. Re-asserts the latched preset every 500ms so the car cannot settle out of
+    it. Turns itself off when you leave the car, and the cadence is fixed, so it is never a
+    per-frame native burst.
+16. Stance Softness - ON/OFF. SET_REDUCED_SUSPENSION_FORCE ("so users can stance cars"). One
+    setting with "Soft Suspension" on the Wheels & Tyres page - either row sets both.
+17. Reset Hydraulics - APPLY. All factors back to 1.0, state Free, control and softness off, the
+    hydraulic kit un-fitted, the pump/valve variant and the single-wheel controls cleared, and the
+    ON/OFF row above updated so it stops claiming the kit is on.
+18. Lowrider Support - read-only, colour-coded. "< Custom - Supported >" in green means this car can
+    take hydraulics right now. "< Stock - Convert First >" in red means it is a car with a Benny's
+    variant but is still the plain version. "< No Lowrider Kit >" means there is no variant for it.
+    On a car that cannot take hydraulics, rows 0-15 of this page refuse to act; Stance Softness and
+    Reset stay live because neither depends on hydraulic mod data existing.
+
+--------------------------------------------------
+LS CUSTOMS > LOWRIDER INTERIOR (11 rows)
+--------------------------------------------------
+The slots that only exist on a car carrying the lowrider add-on kit - which is exactly why they did
+nothing before v0.9.9. Every row below goes through the kit search, so the write lands in the kit
+that actually holds the slot. Slot and variant names are read live from the game with
+GET_MOD_SLOT_NAME and GET_MOD_TEXT_LABEL rather than being hard-coded.
+
+0.  Apply To Every Slot - APPLY. Writes the fill variant to every lowrider slot this car has. Slots
+    the car does not have, or that have fewer variants, are skipped or clamped - never written out
+    of range.
+1.  Fill Variant - < 1 .. 10 >. Which variant index the fill row writes.
+2.  Slot - < Interior 1-5 / Seats / Steering Wheel / Knob / Plaque / ICE-Speakers / Trunk /
+    Engine Bay 1-3 / Chassis 2-5 / Left Door / Right Door / Plate Holder / Vanity Plate >.
+3.  Variant - < Stock / 1 .. 10+ >, applied on change.
+4.  Available - read-only. How many variants the ACTIVE KIT offers for this slot. A zero here is
+    precisely the state that made every one of these slots useless before v0.9.9.
+5.  Slot Name - read-only, from the game.
+6.  Variant Name - read-only, from the game. Replaces the old meaningless "Selected Variant 3" row.
+7.  Trim Colour - < 27 colours >, applied on change. SET_VEHICLE_EXTRA_COLOUR_5.
+8.  Metal Colour - < 27 colours >, applied on change. SET_VEHICLE_EXTRA_COLOUR_6.
+9.  Mods Streamed - read-only. "Not yet" means wait a moment and try again.
+10. Reset Interior - APPLY. Removes every lowrider modification on this car.
+--------------------------------------------------
+LS CUSTOMS > WHEELS & TYRES (10 rows)
+--------------------------------------------------
+0.  Wheel Family - < Sport / Muscle / Lowrider / SUV / Offroad / Tuner / Bike / Hi-End /
+    Supermod 1-5 >, applied on change. All 13 MOD_WHEEL_TYPE families.
+1.  Wheel Variation - < Variant A / Variant B >, applied on change.
+2.  Wheel Slot - < Front / All / Rear Wheel >. Front = MOD_WHEELS, Rear = MOD_REAR_WHEELS (bikes).
+3.  Apply Wheel Family - APPLY.
+4.  Apply Wheel Variation - APPLY. Re-writes the slot's CURRENT index with the variation flag
+    flipped, so it can never write an out-of-range index.
+5.  Fitted Variation - read-only. What the slot actually has right now.
+6.  Smoke Fitted - read-only. Whether the tyre smoke mod is fitted.
+7.  Tyre Smoke - ON/OFF. TOGGLE_VEHICLE_MOD(MOD_TOGGLE_TYRE_SMOKE).
+8.  Tyres Can Burst - ON/OFF. ON is normal; OFF makes tyres unburstable. This is the SAME setting
+    as "Bulletproof Tyres" in Vehicle Settings (both drive SET_VEHICLE_TYRES_CAN_BURST): turning
+    this ON clears that toggle, and that toggle being ON holds the tyres unburstable.
+9.  Soft Suspension - ON/OFF. The stance flag, same native as the hydraulics page. "Stance
+    Softness" and this row are one setting - either one sets both, so they cannot disagree.
+    Both value rows above re-read the car when this page is opened.
+
+NOTE: there is no tyre smoke COLOUR row. This header set only exposes
+SET_VEHICLE_TYRE_SMOKE_COLOR, which takes raw RGB - there is no index-based colour native. Rather
+than ship a guessed palette, the row was left out.
+
+--------------------------------------------------
+LS CUSTOMS > EXTRAS & LIVERY (10 rows)
+--------------------------------------------------
+0.  Livery - < Stock / Livery 1..9+ >, applied on change. Only offers what this car actually has.
+1.  Livery Count - read-only. "None on this car" is a real answer.
+2.  Livery Name - read-only, from GET_LIVERY_NAME.
+3.  Apply Livery - APPLY.
+4.  Extra Slot - < Extra 1 .. Extra 12 >.
+5.  Extra Fitted - read-only. DOES_EXTRA_EXIST. "Not on this car" is a real answer.
+6.  Extra State - read-only. On / Off / Unavailable.
+7.  Toggle This Extra - APPLY. SET_VEHICLE_EXTRA. NOTE: that native's third parameter is named
+    TurnOff in this header, so the value passed is the explicit negation - an extra the car does not
+    carry is a clean no-op.
+8.  Fit All Extras - APPLY. Every extra this car actually carries.
+9.  Remove All Extras - APPLY. Every extra this car actually carries.
+
+--------------------------------------------------
+LS CUSTOMS > BENNYS & LOWRIDERS (12 rows)
+--------------------------------------------------
+The cars that can actually take a lowrider kit, one row each, spawned with A through the same
+hardware-proven spawn path the vehicle spawner uses (so "TP in Spawned Vehicle" applies here too).
+
+The list and its stock counterparts are NOT taken from a wiki. They are Rockstar's own tables, read
+out of this port's shipped dev source, so the names are guaranteed to exist in this build as well:
+  X:\gta5\script\dev_ng\shared\include\public\vehicle_public.sch
+    GET_VEHICLE_SUPERMOD_MODEL()        stock  -> custom
+    GET_SUPERMOOD_VEHICLE_BASE_MODEL()  custom -> stock
+    IS_VEHICLE_A_SUPERMOD_MODEL(eModel, SUPERMOD_FLAG_HAS_HYDRAULICS)
+That last function is Rockstar's own answer to "which cars have hydraulics", and it corrects three
+things a name-based guess gets wrong:
+
+  - VOODOO is the CUSTOM car and VOODOO2 is the plain one: the "2" suffix convention is inverted for
+    this model, and getting it backwards means spawning a car that cannot take hydraulics.
+  - The custom Tornado is TORNADO5, not TORNADO2 (TORNADO2 is a different car entirely).
+  - The custom Virgo is built from VIRGO3 (Virgo Classic), not VIRGO.
+
+Rows: Buccaneer Custom, Chino Custom, Faction Custom, Faction Custom Donk, Minivan Custom, Moonbeam
+Custom, Primo Custom, Sabre Turbo Custom, Slamvan Custom, Tornado Custom, Virgo Classic Custom and
+Voodoo Custom.
+
+Every row asks the build whether it actually ships the model (IS_MODEL_IN_CDIMAGE / IS_MODEL_VALID)
+before offering it. A model this build does not include draws as "< Absent >" and its row refuses,
+instead of requesting a model that is not there. The row label is the game's own display name, so it
+says exactly what will spawn.
+
+--------------------------------------------------
+LS CUSTOMS > VEHICLE SUPPORT CHECK (10 rows)
+--------------------------------------------------
+Read-only diagnostics: there is no apply path and no selector, so nothing on this page can change the
+car or the menu. It exists to answer "why does nothing on the Hydraulics page work", and it is the
+page that says whether the lowrider feature set can work on a given car at all.
+
+0. Lowrider Support - colour-coded: Custom - Supported / Stock - Convert First / Custom - No Hydro /
+   No Lowrider Kit.
+1. Hydraulics Ready - whether this car carries hydraulic mod data at all.
+2. Hydraulics Fitted - IS_TOGGLE_MOD_ON, the same read the Hydraulics page uses, so the two can never
+   disagree.
+3. This Car - the game's display name for the model you are sitting in.
+4. Custom Variant - the Benny's variant of this car, or "< Already Custom >" / "< None For This Car >".
+5. Built From - the stock car the current custom variant was converted from.
+6. Mod Kits - how many mod kits this car carries.
+7. Active Kit - which kit the menu is writing to.
+8. Kit Type - Standard / Sport / SUV / Special.
+9. Lowrider Slots - how many of the 22 lowrider slots exist on this car. Zero is the number that
+   explains why the Lowrider Interior rows did nothing before v0.9.9.
+
+--------------------------------------------------
+5. WORLD AND WEATHER (17 rows + Time & Weather / World Mayhem submenus)
+--------------------------------------------------
+0. Time & Weather - OPEN. 9 rows: Time preset, Hour, Minute, Second, Freeze Time, Weather (17), Sync with System Time, Wind Speed (5 levels), Freeze Weather.
+1. Night Vision - ON/OFF.
+2. Thermal Vision - ON/OFF.
+3. IPL Preset - < 26 presets >. Left/Right picks, Load/Unload rows below apply it. Includes Preset 25 (Mission Row Police Heist Interior). Loading any preset or custom IPL automatically activates MP DLC map streaming (`ON_ENTER_MP()` + base heist map manifest initialization), allowing MP DLC IPLs to load properly in Single Player.
+4. Time Scale - < 0.00x .. 10.00x > in 0.25 steps.
+5. Gravity - < Earth / Moon / Low / Zero G >.
+6. Load IPL Preset - APPLY.
+7. Unload IPL Preset - APPLY.
+8. Custom IPL Name - opens the keyboard.
+9. Load Custom IPL - APPLY.
+10. Unload Custom IPL - APPLY.
+11. CCTV Filter - ON/OFF.
+12. Camera Shake - ON/OFF.
+13. Touch Opens Doors - ON/OFF. Unlocks and swings open doors, gates, barriers, garages, and interior
+    doors the moment you or your vehicle physically touch them.
+14. Open Closest Door - APPLY. 746-model staged scan, 16 per frame, result shown on the row.
+15. Close Closest Door - APPLY. 746-model staged scan, 16 per frame, closes and latches the nearest
+    door, gate, barrier, or garage.
+16. World Mayhem - OPEN / ACTIVE. 4-row submenu for city-wide mayhem events (shows ACTIVE in green
+    when any mayhem toggle is running).
+
+--------------------------------------------------
+WORLD MAYHEM (new) - 4 rows
+--------------------------------------------------
+0. City Blackout / EMP - ON/OFF. Cuts off all artificial city lights, streetlamps, and ambient building
+   lights across San Andreas (`SET_ARTIFICIAL_LIGHTS_STATE`), plus triggers an immediate EMP vehicle stall
+   pulse on nearby ambient vehicles when switched ON. Restores city power cleanly when switched OFF.
+1. Meteor Shower - ON/OFF. Rains fiery meteors (`SHOOT_SINGLE_BULLET_BETWEEN_COORDS` rocket projectiles
+   plus aerial/ground explosions) around the player every 650ms.
+2. Armed Ped Riot - ON/OFF. Arms nearby ambient civilians with combat pistols/micro SMGs/pump shotguns,
+   cranks combat aggression, and sets civilian relationship groups to hate everyone (`RELGROUPHASH_HATES_PLAYER`
+   and `ACQUAINTANCE_TYPE_PED_HATE` across `CIVMALE`, `CIVFEMALE`, and `COP`). Restores relationship tables
+   cleanly when switched OFF.
+3. Crazy Drivers - ON/OFF. Makes nearby ambient drivers floor the accelerator in aggressive traffic-ignoring
+   panic (`TASK_VEHICLE_DRIVE_WANDER` with `CHAUFFEUR_DRIVING_MODE_AGGRESSIVE` at `45.0` m/s and
+   `SET_VEHICLE_FORWARD_SPEED` boost every 900ms).
+
+--------------------------------------------------
+6. TELEPORT OPTIONS (14 rows + 19 stores + 56 locations)
+--------------------------------------------------
+Universal Ground-Scan & Void-Fall Prevention:
+- Every teleport in the menu (Waypoints, Auto-Waypoints, 19 Robbable Stores, 56 Locations, Objective Blips, Custom Entered Coords, and Special Gun Teleport Gun) now runs a collision ground probe before moving the player entity.
+- If target collision is not yet loaded in Switch RAM, the player stays safely at their current position while streaming focus (`SET_FOCUS_POS_AND_VEL` + `LOAD_SCENE` + `NEW_LOAD_SCENE_START_SPHERE`) pre-streams the destination cell in the background.
+- Once ground collision is verified (`PROBE_GROUND_Z`), the entity is warped with elevation snapping (`target.z = groundZ + 1.0`), `SET_ENTITY_LOAD_COLLISION_FLAG`, and `SET_ENTITY_SHOULD_FREEZE_WAITING_ON_COLLISION`, eliminating the 5-7 second void drop.
+- Local and already-streamed destinations resolve immediately on frame 0 with zero delay.
+
+0. Teleport to Waypoint - APPLY. Dynamic vertical elevation sweep from 950m down to sea level.
+1. Auto Waypoint Teleport - ON/OFF. Fires when a NEW waypoint appears; fully protected by ground-scan.
+2. Robbable Stores - OPEN. 19 rows (5 gas, 5 liquor, 9 market).
+3. Teleport to Objective - APPLY.
+4. Auto Waypoint After Cutscene - ON/OFF.
+5. Locations - OPEN. 56 rows including North Yankton, Cayo Perico gates, and 21 landmark locations (Docks, LS Downtown, Del Perro Pier, Vinewood Hills, Wind Farm, Sandy Shores, Stab City, Canyon, Observatory, Golf Club, Altruist Camp, Power Station, Sawmill, Quarry, Dam, Kortz Center, Miriam Turner Overpass, Land Act Reservoir, University, Richman Mansion, Galileo Park alongside LSIA, Fort Zancudo, Simeon's, Paleto Bay, Mount Chiliad).
+6. Nudge Forward - APPLY. Moves the vehicle too when driving.
+7. Nudge Backward - APPLY.
+8. Nudge Up - APPLY.
+9. Nudge Down - APPLY.
+10. Teleport X - keyboard, displays live coordinate value or NONE when unset (persists once set).
+11. Teleport Y - keyboard, displays live coordinate value or NONE when unset (persists once set).
+12. Teleport Z - keyboard, displays live coordinate value or NONE when unset (persists once set).
+13. Apply Coordinates - APPLY. Refuses to warp to (0,0,0) if any coordinate is still NONE.
+
+--------------------------------------------------
+7. MISC OPTIONS (15 rows)
+--------------------------------------------------
+0.  Skip Cutscenes - ON/OFF. Requests the normal scene ending once playback begins; preserves registered script actors.
+1.  Refresh Interior - APPLY.
+2.  Nearby NPC Brawl - ON/OFF. 3s tick.
+3.  Everyone Ignores Player - ON/OFF.
+4.  Population Density - < None / Low / Medium / Normal / High >. Director Mode ped budget counterpart (Normal default keeps missions unaffected; None clears and mutes ambient scenario peds).
+5.  Vehicle Density - < None / Low / Medium / Normal / High >. Director Mode traffic budget counterpart (None clears roads, traffic audio scene, trains, and distant cars; Normal/High restore them cleanly).
+6.  Clear Nearby Vehicles - APPLY. Also uses `SHVNX_ENUM_ENTITIES` world-pool cleanup alongside native sweep, and prunes tracked-car and police vehicle lists while protecting mission entities.
+7.  Clear Nearby Peds - APPLY. Also dismisses attackers, prunes guard/brawler/police lists, runs `SHVNX_ENUM_ENTITIES` cleanup on stray non-mission ambient peds, and deletes every spawn-stripper ped.
+8.  Explode All Vehicles - APPLY. 1500m sweep, skips yours, detonated through a bounded queue
+    (4 per frame) instead of all at once.
+9.  Force First Person - ON/OFF.
+10. Hide HUD - ON/OFF.
+11. Hide Radar - ON/OFF.
+12. Spawn Stripper - < S_F_Y_STRIPPER_01 / S_F_Y_STRIPPER_02 / S_F_Y_STRIPPERLITE /
+    MP_F_STRIPPERLITE >. Left/Right picks the model, A spawns her 3m in front facing you. She
+    mostly ignores events instead of sprinting away screaming. At most 128 are kept: the 129th spawn
+    deletes the oldest, so mashing A cannot leak entities. The model is validated against CDIMAGE
+    first, so an install without the MP DLC pack gets a clean no-op instead of a load-timeout.
+    "Clear Nearby Peds" removes them all.
+13. Show Live Coordinates - ON/OFF. Displays live X, Y, Z coordinates in the top-right corner with
+    a 125ms update interval, colored by the menu accent and auto-adjusted horizontally so large
+    values never go off-screen.
+14. Police Spawner - OPEN. 9-row submenu (10 when In Designated Vehicle is ON) + 94-row scrollable Police Weapon List:
+    - Spawn Police (APPLY)
+    - Officer Type (12 branches: LSPD, LSPD Female, SWAT / NOOSE, Highway Patrol, Sheriff, Sheriff Female, FIB Agent, Security Guard, Armored Guard, Park Ranger, Marine, Prison Guard)
+    - Officer Weapon (< Default > + all 93 weapons & melee via Left/Right or A for Police Weapon List submenu)
+    - Patrol Vehicle (filtered per officer type; SWAT defaults to black FBI2 Granger with 8-seat exterior side-rail support)
+    - In Designated Vehicle (ON/OFF; when ON reveals Officers in Vehicle 1..model max seats, populating FBI2/GRANGER/SHERIFF2/PRANGER exterior running boards before rear cabin seats)
+    - Behavior (< Ambient Law / Ally Squad / Hostile >, respecting Ignore Police, Everyone Ignores Player, and Never Wanted)
+    - Police Blips ON/OFF, God Mode ON/OFF, Clear Spawned Police APPLY.
+
+Removed in v0.9.6: NPC Vehicle Speed (it used to sit here as row 6). It never wanted to work on this port, so the row was dropped and everything below it moved up one. See the v0.9.6 notes at the bottom.
+Removed: Block All Calls and Block B Phone Hangup (STOP_SCRIPTED_CONVERSATION plus per-frame cancel disables, removed for audio and stability reasons).
+Removed in v1.1: Low Population and NPC Density (replaced at rows 4-5 with Director Mode Population Density and Vehicle Density).
+
+--------------------------------------------------
+8. MENU SETTINGS (12 rows, 13 when RGB Cycle is selected)
+--------------------------------------------------
+0. Language - OPEN. 9 rows: English, Spanish, German, Russian, Portuguese, French, Chinese, Japanese, and Sync Console Language (`LOCALIZATION_GET_SYSTEM_LANGUAGE`, also auto-synced on first boot with no saved settings).
+   Selected language is saved through the SD settings bridge.
+1. Object Spooner - OPEN. 21 rows: 314-prop catalogue, custom model/hash input,
+   ghost preview, opacity, offsets/rotation, freeze/collision, attachment and cleanup.
+2. Custom NSC Loader - OPEN. Saved names use an SD-backed paged catalogue, without
+   the former 64-entry or 1,000-character menu limits. Existing saved names migrate.
+   - Add Custom .nsc: A opens the keyboard. Files remain in script_rel.rpf.
+   - VM Stack Size: 1424 / 5050 / 8344 words; the counter shows free engine stacks
+     of the selected size, including stacks already used by game scripts.
+   - Stop All Custom Scripts; Unload Scripts appears while custom VM threads run.
+   - A on a saved name loads/reloads it. LB + RB + X removes the saved entry.
+   - Removal swaps the final saved name into the removed row. The catalogue uses
+     namespaced SD records and does not write filenames into the story save.
+3. ScriptHookV-NX Plugins - OPEN. All catalogue entries exposed by the matched
+   runtime can be browsed; the menu has no independent 16-plugin limit.
+   - Rescan Plugins: SCANNING while queued, SYNCED after a successful scan, ERROR
+     on failure. Added files and external .manual/.disabled suffix changes refresh.
+   - Deleted unmapped plugins disappear. Deleted resident modules remain visible
+     because their code, callbacks or native handlers may still be referenced.
+   - Load Now, Startup Mode (Disabled / Manual / Auto), Runtime, Mapped Memory,
+     Last Request, Request Error and Kill Process are available per plugin.
+   - Rescanning retains running modules. Restart GTA after replacing NRO code.
+   - runtime.ini controls resident/script/memory admission; catalogue size is separate.
+4. Accent Colour - 15 options, including RGB Cycle.
+5. Custom Respawn - 23 locations.
+6. Enable Custom Respawn - ON/OFF.
+7. Menu X - 0.150 to 0.850.
+8. Menu Y - -0.080 to 0.120.
+9. Menu Combo - LB+Down / RB+Y / LB+Y.
+10. Persistent Settings - OPEN. Settings are written through ScriptHookV-NX to SD.
+    Acceleration and grip values migrate from earlier selector settings.
+11. Credits - OPEN.
+RGB Transition Speed is inserted at row 5 while RGB Cycle is selected; subsequent
+row numbers increase by one.
+
+KNOWN LIMITATIONS AND HONEST CAVEATS:
+- The kit fix is based on reading the Switch headers and the game's own script behaviour, not on
+  hardware observation. If a specific car still reports zero variants for a lowrider slot after
+  cycling the Mod Kit row, that slot is genuinely absent from that car's kits - which the
+  "Available" row will say outright.
+- Height sliders are 0-100% in 5% steps. Raise factors are never sent above 1.0.
+- Mid Left / Mid Right heights only mean anything on a six-wheel car.
+- Hydraulic, interior and livery selectors cycle through the current vehicle's actual available variants. Compact labels summarize higher indices.
+- Livery selection uses the engine-reported count; Extra Slot retains Extras 1 through 12.
+- No tyre smoke colour, because this header set has no index-based colour native for it.
+- Bulletproof Tyres is a temporary vehicle override. Disabling it or changing vehicles
+  restores the captured burst state. Tyres Can Burst applies an explicit setting to the
+  current car and clears the temporary override, so it is not undone on the next frame.
+- Stance Softness (Hydraulics) and Soft Suspension (Wheels & Tyres) are likewise one setting:
+  either row sets both, so they cannot display contradictory states.
+- Reset Hydraulics clears the pump/valve variant and the single-wheel controls as well as the
+  heights. It is a full restore to stock: on a car the game itself set up with hydraulics, this
+  un-fits the kit too.
+- Tyres Can Burst and temporary Bulletproof Tyres use the vehicle's real burst-state readback.
+  Soft Suspension shares the menu's hydraulics stance state. Tyre smoke, fitted variation,
+  interior names and available counts are read from the vehicle.
+- Convert To Custom (LS Customs row 27) is the one feature here that removes an entity, so it is
+  deliberately narrow. It only converts a car Rockstar's own table pairs with a custom variant. It
+  refuses before creating anything if the target model is not in this build. It deletes the replaced
+  car only AFTER you are confirmed to be in the new one, and if the model will not load within 8
+  seconds, or you step out while it streams, or the create fails, it does nothing at all and says so
+  on the row.
+- Convert To Custom builds the replacement 2.5m ahead of the original rather than on the same spot,
+  exactly like the vehicle spawner's single-car case: creating it in the same position would leave two
+  solid bodies intersecting for a frame, and that interpenetration is what launches cars.
+- Convert To Custom cannot start while a vehicle spawn is in flight, and a spawn cannot start while a
+  conversion is in flight: they share the one pending-model slot and each checks the other first.
+- The Bennys page spawns through the same path as the vehicle spawner, so if you are seated in a car
+  the new one appears just ahead of it. Turn on "TP in Spawned Vehicle" (spawner row 9) to land in it
+  directly.
+- Whether a given custom model is really present in this port is answered at runtime, never assumed.
+  A row that reads "< Absent >" means this build does not ship that model and nothing is requested.
+- LS Customs still requires a vehicle, and that is unchanged: on foot the page shows its single
+  "NO VEHICLE" row. The Bennys list and the Support Check are therefore reached from inside a car, and
+  any car will do - neither page needs the car you are sitting in. This is also the only place Convert
+  To Custom could sensibly act, because it converts the car you are in. An on-foot entry point for the
+  Bennys list (a Vehicle Spawner category) is possible but was not added in this pass, because the
+  spawner's category selector is a hardware-verified table that should not be edited for a convenience
+  entry point on the same build as the lowrider work.
+- For the same reason, if you are on foot and just want a Bennys car: get into any car and open
+  LS Customs row 26, or use the Vehicle Spawner's DLC Cars category.
+
+REMOVED IN EARLIER VERSIONS (do not ask to bring these back)
+- Mission Skip (crashes).
+- Rapid Snowball (no-op on this port).
+- Fired Asset selector (changed value, spawned nothing).
+- Stat Manager (only the Special ability key could ever be written on this port).
+- Flying Mod (repeated sky-launch defects; No-Clip and Free Cam are the supported options).
+- Train Mod / Spawn (crashes).
+- NPC Vehicle Speed (never worked here - removed in v0.9.6).
+- Block All Calls and Block B Phone Hangup (removed for audio and stability reasons).
+--------------------------------------------------
+> CHANGELOGS
+--------------------------------------------------
+
+### New in v0.8.7:
+- New Bodyguards sub menu in Player Settings (attempts to function like menyoo). They also return fire when attacked or the player is. 
+- New Neon Animation sub menu with a bunch of Neon Underglow light effects to choose from and their speed multi
+- New "RGB" accent color for Menu Colour which smoothly shifts colors 
+- Description UI overhaul; black box and bottom part of the menu is now height adjusted based on how many lines are used.
+- New Player No-Clip feature in Player Settings which acts like a fly mod with no collision rather than being on foot and phasing through assets
+- Removed Block B Phone Hangup & Block All Calls for audio and stability reasons
+- Cash Balance now increases/decreases by intervals of $10k when you left DPAD Left/Right
+- Turned Attacker into sub menu and moved it right under Bodyguards. Rage Mode toggle added to Attacker menu which makes the attackers go for/kill every NPC within 100m, not just you.
+- Faster TP for locations in which the game only has to load textures; it used to hang the same amount of time as teleports that need assets or IPLs loaded (2-3.5s teleport time which was annoying)
+- Train Mod/Spawn removed due to crashing.
+- You can now change your License Plate #/letters in LS Customs menu
+- Sorted some menus/sub menus by feature importance.
+
+### New in v0.8.8:
+
+- The menu now uses native gta menu sounds when you move through the menu, select anything, back out, or select something invalid
+- TP to Objective finally fucking works so I added a toggle called Auto Teleport Objective 
+- Added a Free Cam toggle under Player No-Clip which essentially forces first person, invisibility, and no-clip (since its a no-clip fly rather than on foot)
+You can't get into vehicles with No-Clip or Free Cam enabled.
+- Added the ability to change transition speed of RGB menu accent colour just like underglow animations
+- Neon Speed + Transition Speed reworked: 0.05 float display rendered blank on Switch (float text path never resolves), so both now show explicit < Stopped / 0.25x to 10.00x > labels in 0.25x steps (42 levels, 0-41), forward only up to 10x, no reverse. Tick interval is 6000/level with a 2000ms floor at Stopped.
+- Neon/Transition smoothness overhaul: both loops run at 10x micro-resolution (neon 0..2399 with phase = step/10, accent 0..1799 with 300-count gradient blocks) so one micro-step is <1 colour unit and invisible - no more hard jumps even at 1.00x. Tick interval is 300/level ms (300ms at 0.25x down to ~7ms at 10x, i.e. every frame at the top end) with steps-per-tick 1..32, so 10x pushes ~32 micro-steps per frame (~2.5s full RGB loop) while 1.00x crawls ~4 micro-steps every 75ms (~3 units per update).
+
+### New in v0.9:
+
+- Increased Bodyguards & Attacker limit to 500.
+- Bodyguards & Attackers now have a "God Mode" toggle
+- No-Clip & Free Cam now have the ability to go up with Y, and go down with B
+- Added "Return To Stock" button under Max All Upgrades in LSC Settings
+- New "Stat Manager" menu in Player Settings which let you change the stats of either 3 characters
+- Added "Random PED" button in PED Changer
+- 2 new buttons In Misc & NPC Settings; "Explode All Vehicles" button which explodes all vehicles within 1500m; "NPC Density" which multiplies the density of NPC Population
+
+### New in v0.9.1:
+
+- Fixed infinitely black loading screen after dying with a Custom PED model on 
+- Added a "Max All Stats" button to the top of Stat Manager
+- Fixed "Michael" & "Franklin" PED Profiles being swapped
+- Added a selector in Menu Settings called "Button Combo" which lets you change the button combination to open the menu (current combos: LB + DPAD Down, RB + Y, LB + Y)
+- Fixed character wheel not showing when holding down DPAD Up and the menu is closed
+
+### New in v0.9.2:
+
+- Added a "Miscellaneous" category to Vehicle Spawner
+- Expanded the selection of normal vehicles further 
+- New sub menu in Teleport Settings called "Robbable Stores" in which let's the user teleport to any of the 19 robbable convenient stores (including gas stations, liquor stores, and small supermarkets)
+- Locational teleports condensed into a "Locations" sub menu in Teleport Settings.
+- Time and weather settings in World & Weather codensed to Time & Weather sub menu
+- Added a mod menu version # on the opposite side of the sub menu name
+- Added the ability to cycle your underglow color for your vehicle in Neon Animations for every option but RGB
+- Added Super Punch toggle in Player Settings (melee launches peds + vehicles)
+- Added NPC Vehicle Speed selector in Misc Settings (same multipliers as Acceleration Boost, boosts nearby NPC traffic)
+- Added God Mode Tow-Hook toggle in Vehicle Settings (re-attaches towed car every frame, NEW NATIVES - needs hardware testing)
+- Nudge teleports land instantly and teleports your vehicle with you
+- Fixed Open Plane Cargo / Backdoor doing nothing (was opening invalid door slots 6/7; now drives large rear ramp + bomb bay doors + boot/rear doors)
+- Fixed Nudge Forward/Backward being swapped (offsets are now relative to facing direction)
+- Bodyguard PED + Attacker PED are full PED Changer submenus now (search + random + full 760 catalog, no profile); parent rows show the current model name, default PLAYER_ZERO
+- Added Time Scale selector in World & Weather (0x-10x in 0.25 steps, SET_TIME_SCALE, NEW NATIVE - needs hardware testing)
+- Added Gravity selector in World & Weather (Earth / Moon / Low / Zero G via SET_GRAVITY_LEVEL, NEW NATIVE - needs hardware testing)
+
+### New in v0.9.3: (Merged in v0.9.2)
+
+- Added the PED Changer system (with PED Search) to Attackers & Bodyguards minus the "Character Profile"
+- Added "Time Scale" & "Gravity" multipliers to World & Weather Settings
+- Added the # of options in a tab in the bottom right corner above the description box (same X as version tag): accent-coloured "current / total" (eg. 1 / 8 on Home, 5 / 19 in Robbable Stores), follows every page/submenu via ACTIVE_ITEM_COUNT
+
+### New in v0.9.4:
+
+- Hella bug fixes
+
+### New in v0.9.5:
+
+- NPC Vehicle Speed; This was totally broken before (did nothing, and had no way to turn back off). It now works: turning it on speeds up nearby traffic (refreshes every second, covers up to 64 vehicles around you), and OFF properly puts everything back to normal.
+- Nudge; Fixed a bug where nudging a vehicle you were sitting in deleted the car instead of moving it.
+- Speed Unit (MPH/KMPH); The arrows on this row were actually wired to the Speedometer toggle above it, so they did nothing. Arrows now correctly switch units.
+- Bodyguard PED / Attacker PED; Fixed the default option showing "PLAYER_ZERO" as its label while it was actually spawning a random boar. Label and spawned character now match.
+- Max All Stats; Used to only max your Special ability and leave everything else untouched. Now it properly maxes all 8 stats, showing progress and confirming each one actually took.
+- Stat Manager; Stat rows no longer show 0 when you first open them.
+- Teleport > Locations; Big one: several destinations near the bottom of the list were wrong. Hospital, Police Station, Ammu-Nation, and LS Customs did nothing, and everything below them landed in the wrong spot (e.g. Paleto Bay sent you to Bolingbroke, Humane Labs sent you to Sandy Shores). All locations now go where they say, and the Diamond Casino entrance opens properly too.
+- Nudge Forward / Nudge Backward; These were swapped, so Forward pushed you back and vice versa. Now they match their labels.
+- Enter Personal Vehicle; This option under Vehicle Settings did nothing before. Fixed.
+- Bodyguard Circle formation; With 9+ bodyguards, the extras used to end up scattered randomly instead of standing in the circle. Now the whole group forms up correctly.
+- Dying with a custom character model; If you'd swapped your character's model, dying could respawn the wrong one. Fixed.
+
+### New in v0.9.6:
+
+- Removed NPC Vehicle Speed because it never wanted to work
+- Removed Stat Manager (Player Settings row 6). Only the Special ability key ever applied on this port - the other seven stats refused the write in every lane, so the whole 9-row submenu was dropped instead of staying in the menu as decoration. Everything below it moved up one row: Player Settings is now 25 rows (26 while Auto Save is on).
+- Speedometer; Added the name of the vehicle you're driving just above the MPH/KMPH readout. It's right-aligned so long names stay on screen and updates as soon as you get into something else.
+- Added Auto Save to Player Settings: a silent autosave on a timer while you play. Set it to ON and an "Auto Save Interval" box appears under it - Left/Right changes it by 1 minute (default 10) or press A to type a number, 0 to 120. Set to 0 to keep the toggle but stop the saves. It respects the game's own autosave setting and never fires mid-mission, in a cutscene, on a black screen or while the pause menu / a warning is up, so it can't interrupt anything.
+- Autosave confirmation; every time the menu's Auto Save actually completes a save, you now get an "Autosaved!" message in green in the same notification feed as mission updates, invites and kills. It only appears when a save really happened (if the game's own autosave is switched off, nothing is posted).
+- Auto Save countdown; while Auto Save is on, the top-right shows "Auto Saving in:" on one line with a live HH:MM:SS timer directly underneath it on the next, both starting at the same left edge. It resets each time a save fires, and disappears when Auto Save is off or the interval is 0. Fixed in this build: it used to draw stacked sideways - the label drifted away from the digits and the timer broke one part per line - because it was right-justified, and right-justified text laid out at the top-right that way did not share the edge or the wrap window the rest of the menu uses. It is drawn left-justified now, exactly like the version that worked before it was moved, so the two lines always read straight across. The pair also starts further right in this build - the shared left edge moved from 0.660 to 0.800 of screen width - so it sits closer to the top-right corner while the label still finishes well clear of the screen edge and clear of the speedometer's own wrap.
+- First-load welcome; on loading into story mode the menu posts the welcome in three separate notification boxes, once per session - "MEGATARD Menu v0.9.6" in purple, then "Press LB + DPAD Down at the same time to open the menu." with the button combo in yellow, then "Report any bugs or feature requests to @Geekmaxxer, & Enjoy!" with the handle in blue and "Enjoy!" in green. Fixed in this build: it used to be two boxes and the second was too long for the box, so it was cut off mid-word at "@Gee" (one box fits about two lines, so the long second box is now two short ones). The colour uses the game's own inline colour codes ("~p~" purple, "~y~" yellow, "~b~" blue, "~g~" green, "~s~" back to normal). The version number still comes from the single version string, so it can never drift from the on-screen tag, and the blank gap above the second box stays gone (it was a "~n~~n~" line-break token that the feed rendered as empty lines).
+
+- Added Vehicle Control to Vehicle Settings - a new 9-row submenu on row 3, grouped with the other OPEN entries directly under Neon Animation. Every row in it needs a vehicle, so the entry reads "OPEN" while you are in one and "No Vehicle" on foot (opening it on foot is refused). This pushed everything below it down one row: Vehicle God Mode is row 4 now, Speedometer is row 23 and Speed Unit is row 24, so the tab is 25 rows.
+  - Windows - < All Down / All Up >. Rolls every window down in one call, or raises the six rollable windows one at a time. There is no roll-up-all native on this platform, and windscreens cannot roll, so they are left alone. Left/Right applies immediately.
+  - Window - picks which window the next two rows act on. Only the six rollable windows are offered; windscreens would be dead options, so they are not listed.
+  - Roll Selected Down / Roll Selected Up - APPLY. Acts on the chosen window only.
+  - Engine - ON/OFF. Reads the engine's live running state rather than a stored flag, so a stall or an engine the game restarts cannot leave the row showing the wrong thing. Switching it off this way does not damage the engine.
+  - Hazard Lights - ON/OFF. Both sides together (this platform only exposes a per-side indicator native, so it drives left then right) and re-asserted every 500 ms while ON, because the game clears indicators on some vehicle state changes. Cleared the moment you leave the vehicle, so it cannot stay lit on a car you walked away from or carry over to the next one.
+  - Switch Seat - Driver / Front Right / Back Left / Back Right. Pick with Left/Right, press A to move the player into it.
+  - Dirt Level - 0.0 to 15.0 in 0.5 steps (31 levels, default 0.0). Applies as you move and opens on the vehicle's real dirt value. Clamped at both ends, no wrap.
+  - Wash Vehicle - APPLY. Sets dirt to 0.0 and the slider follows.
+
+- Hidden siren mute for emergency vehicles; no menu row was added and no list changed. While you are driving an emergency-class vehicle (police car, ambulance, fire truck and friends), hold the horn (L3) for one second: the siren goes silent while the light bar keeps flashing and traffic still pulls over for you. Arming it also switches the siren on if it was off, so the mute is audible straight away, and the horn keeps its normal job in every other vehicle - the game's own siren cycle (off / lights and siren / off) is untouched. Hold the horn for another second to bring the sound back. A "Sirens Muted" / "Sirens Unmuted" message confirms each change in the same notification feed as mission updates. Getting out clears the mute on the car you were in, so nothing is left silent behind you and it cannot carry over to the next vehicle - it has to be muted again in each fresh emergency vehicle.
+
+### New in v0.9.7:
+
+- Bodyguard PED / Attacker PED search now accepts any ped in the game; typing a model name that is not one of the 760 listed entries used to come back NOT FOUND for a bodyguard or an attacker, even though the exact same name worked in the Player Settings PED Changer. Guard and attacker search now fall back to the same spawn-by-name path the player changer already used, so anything you can type there (addon and DLC peds included) can be a bodyguard or an attacker. Picking a name from the built-in 760 list, or pressing Random PED, clears the typed choice again so the two ways of choosing cannot fight each other. 
+- 77 extra PEDs to choose from - the PED catalog is now 760 models (was 683). These are the DLC ped models that the old hand-written list never had. The PED Changer catalog and the Bodyguard and Attacker PED lists are 760 rows now (762 with Search and Random on top), and Random PED can land on any of them. Everything that was already in the list is untouched and in the same place - the new models slot into the same alphabetical order - and the menu still uses the same 8 internal pages.
+  - Heads up on the new models: they come from DLC packs, so if a particular one is not streamed in on your install, picking it does nothing instead of spawning. That is deliberate - a model is checked before it is ever requested, for the player changer and for bodyguards and attackers alike, so a missing model can never leave the menu stuck waiting.
+
+- (New) You can now press down R3/R-Joystick with the menu open to scroll to the very top of a page because the menu was fucking massive.
+- (New) Open Closest Door; World & Weather Settings: opens the nearest door to the player within 50 meters, otherwise it says "No Doors"
+
+### New in v0.9.8:
+
+- (New) Persistent Settings submenu in Menu Settings (row 6, or row 7 when the RGB transition-speed row is shown). 35 toggles and 26 choices are now remembered between launches, and the storage it uses carries its own self-test just for the sake of testing more features.
+- Storage lives in single-player's reserved-but-unused packed stat region (SP_CHAR_BOOL_PACKED / SP_CHAR_INT_PACKED in stats_helper_packed_enums.sch), read and written with the same masked-stat natives Rockstar's own packed-stat helper uses. The one integer slot the game does use is skipped, and a magic/version/checksum header rejects anything that is not our own saved state.
+- Free Cam, No-Clip, Invisibility and the other features you wouldn't want on are explicitly excluded and cannot be saved.
+- Diagnostic rows are permanent, not dev-only: Storage Self-Test, Self-Test Result, Last Boot, Checksum, Containers Missing, Writes Accepted, Writes Rejected, Load Attempts, Self-Test Passed (39 = full pass) and Self-Test Failed. First hardware run: open Persistent Settings and press Storage Self-Test - PASS with "Self-Test Failed 0" means the storage works, FAIL names the cause.
+  - Note: stored settings reach the save file only when the game saves due to hitching when using the menu. "Save To Disk After Change" (default ON) asks for one, debounced to a minute, and "Save Settings Now" forces it on demand.
+
+Fixes:
+- Bodyguards and attackers are now created as entities this script owns (non-network, script-hosted) and marked as script-owned on the spot. They were being created with the opposite flags, which marks a spawn as client-created and removable - the wrong thing for a guard you expect to still be there.
+- "Explode All" no longer detonates everything in one frame. Up to 64 explosions were being fired in a single tick; the sweep now collects its targets and sets off about 4 per frame, so you get the same pile of wreckage without the one-frame physics/particle/audio spike.
+- "Rage Mode" for attackers used to leave a permanent mark on the game's relationship table: once it had been on, cops and civilians kept hating that group for the rest of the session, including mission enemies the menu never touched. The table is now put back to neutral both when Rage is switched off and when the attackers are dismissed. It is also written once per menu action instead of once per attacker.
+- "Clear Vehicles" and "Clear Peds" in Misc deleted your spawned cars and your guards, and the menu kept their handles. Entity handles get recycled, so a later "Dismiss" or "Delete All Spawned Vehicles" could act on whatever now owned that handle. Both rows now sweep their tracking lists and forget only the entities that are actually gone - anything spawned outside the 50m radius is still tracked, still following and still dismissable.
+- Closing the menu while the vehicle Spawner was open used to leave its preview car alive and following you: frozen, no collision, doors locked, with no submenu left open to back out of. Closing the menu now cleans the preview up, and re-opening the Spawner still lands on the row you left.
+- Tow Hook only re-uses the vehicle it remembers if that handle still points at a live vehicle sitting next to the truck.
+- Two player-visible tweaks from the same pass: the 500-car spawn grid now spaces cars 6.5m apart instead of 4.2m (a supercar is 4.5m long, so rows used to spawn overlapping each other and the game had to shove them apart), and Super Punch pushes a car on a gentler vector than a ped - the old 60 m/s is 216 km/h, which this port's vehicle physics answers by snapping the speed back.
+
+### New in v0.9.9:
+
+- LS Customs > Hydraulics & Bounce (18 rows): the hydraulic kit itself, the pump level, player control, 9 stance presets (Stock Height, Slammed, Max High, Bouncy, Free, Front Up, Rear Up, Lean Left, Lean Right), four axle-height sliders, single-wheel height/state/speed, Hold Stance and a full Reset.
+- LS Customs > Lowrider Interior (11 rows): fill every lowrider slot at once, pick a slot and a variant, read the game's own slot and variant names, interior trim and metal colours, a "Mods Streamed" read-out, and Reset Interior.
+- LS Customs > Wheels & Tyres (10 rows): all 13 wheel families, variation A/B on the front/all or bike-rear slot, tyre smoke, tyres-can-burst and reduced suspension force.
+- LS Customs > Extras & Livery (10 rows): liveries by name, the car's 12 extras with a real fitted/on-off read-out, Fit All and Remove All.
+- New Misc row: Spawn Stripper - four stripper models, spawned 3m in front facing you. At most 8 are kept and the 9th spawn deletes the oldest, so mashing A cannot leak entities.
+- The LS Customs "Wheel Type" row now covers the full MOD_WHEEL_TYPE range (0-12) instead of stopping at 9, so Supermod 3, 4 and 5 are reachable.
+- The LS Customs description panel now sizes itself from the text length, so long descriptions are no longer cut off mid-sentence.
+- Watchdog and stability work from the same pass: the 500-car spawn grid spaces cars 6.5m apart instead of 4.2m (a supercar is 4.5m long, so rows used to spawn overlapping each other), and "Explode All" detonates through a bounded 4-per-frame queue instead of up to 64 explosions in one tick.
+
+Fixes:
+- THE BIG ONE: every LS Customs write path used to call SET_VEHICLE_MOD_KIT(vehicle, 0) before touching a slot. Kit 0 is the STOCK kit, so a car whose interiors, hydraulics, chassis 2-5, trunk, engine bay and door slots live in an add-on kit reported GET_NUM_VEHICLE_MODS == 0 for exactly those slots, and every interior row said "NOT AVAILABLE" on every car. The menu now reads the car's own kit and, when the active kit has no variants for the slot being written, searches for the kit that does. The "Mod Kit" row is the manual override on top of that.
+- LS Customs navigation: g_lsc_open stays TRUE while one of the four new sub-pages is open, and the per-frame navigation save only had a branch for the parent page. The child page's cursor was therefore being written into the parent's saved row every frame, so backing out of Hydraulics, Lowrider Interior, Wheels & Tyres or Extras & Livery landed on the wrong LS Customs row. All four child pages are now saved before the parent, exactly like the bodyguard/attacker child lists already were.
+- LS Customs descriptions: the same parent/child ordering problem was in the description chain, which made all four new sub-pages display main-LS-Customs help text for the row index instead of their own. The parent branch now stands aside while a child page is open, so the child description blocks are reachable for the first time.
+- Lowrider Interior descriptions: with the block finally reachable, its last two rows were wrong - "Mods Streamed" was showing the Reset text and "Reset Interior" had no text at all. Both now have their own description.
+- "Tyres Can Burst" (Wheels & Tyres) did nothing: the main loop wrote SET_VEHICLE_TYRES_CAN_BURST(vehicle, TRUE) every single frame whenever the Vehicle Settings "Bulletproof Tyres" toggle was OFF, which is the default - so the row's setting was undone one frame later. The loop now only forces tyres unburstable while that toggle is ON, and restores bursting once on the falling edge. The two rows are documented as one setting with two rows.
+- LS Customs "Wheel Type": pressing A clamped the family at 9 while Left/Right allowed 0-12, so A and Left/Right disagreed about the next family (and the three Supermod families could not be reached with A at all). Both now use the same 13-family range.
+- Wheels & Tyres rows now re-read the car when the page is opened instead of keeping the previous car's values. Tyre smoke is a real read-back; tyres-can-burst and soft suspension have no read-back native in this header set, so they are seeded from the menu's own state for those flags (the bulletproof toggle and the hydraulics softness row).
+- "Stance Softness" (Hydraulics) and "Soft Suspension" (Wheels & Tyres) wrote the same native from two separate flags, so the two rows could show opposite values for the same car state. They are now one setting: either row sets both.
+- "Reset Hydraulics" un-fitted the kit but left the pump/valve variant and the single-wheel height, state and speed behind, so re-fitting the kit came back already pumped. Reset now clears those too.
+- "Tyres Can Burst" showed ON in red and OFF in green, the opposite of every other toggle in the menu. Corrected.
+- The LS Customs "Wheel Type" row showed the placeholder text "< cycle >" instead of the current family. It now shows "< Sport >" through "< Supermod 5 >" like the Wheels & Tyres page does.
+
+- Persistent Settings gained 11 frame-time probe rows (14-24). They are diagnostics only: every
+  counter is the worst single-frame cost since the last reset, in milliseconds, taken with
+  GET_GAME_TIMER, and nothing in the script branches on them, so the probe cannot change gameplay.
+
+- All twelve PLAY_SOUND_FRONTEND calls (three in ragemenu.sc, nine in submenus_all.sch) now go
+  through a single MENU_PLAY_SOUND wrapper in core_menu.sch. That is what makes the per-press sound
+  cost measurable, and it removes the duplication as a side effect.
+
+- LS Customs gained three rows (26-28):
+  26 Bennys & Lowriders - the twelve cars that can take a lowrider kit, one row each, spawned with A
+     through the hardware-proven spawner path.
+  27 Convert To Custom - converts the car you are sitting in into its Benny's variant, keeping paint
+     and wheels. This is the from-the-menu version of what Benny's does.
+  28 Vehicle Support Check - green when your car can take hydraulics right now, red when it cannot.
+
+### New in v1.0
+
+- New "Chauffeur" submenu in Vehicle Settings
+  - Spawn Car & TP In (apply)
+  - Driver PED (submenu; Select your driver PED model)
+  - Vehicle (submenu; Select the vehicle your driver will drive you in) 
+  - Driving Style (left/right select; "Normal" or "Rushed")
+  - Ignore Traffic Lights (toggle) 
+  - Driver God Mode (toggle)
+  - Bulletproof Tires (toggle)
+  - Armed Driver (submenu for weapon + toggle)
+  - Auto Step-Out/In (toggle; Driver gets in and out of the car when you do)
+
+- New "Object Spooner" submenu in World & Weather Settings
+- New "Custom NSC Loader" submenu in Menu Settings for loading custom mods when you don't want to auto start them (the mod menu is practically one of the only cases you need to auto load an nsc from achievement_controller.nsc)
+
+### New in v1.0.1
+
+- New read-only "Credits" submenu in Menu Settings at the very bottom
+- Object Spooner now has an asset/prop preview just like Vehicle Spawner, but now you can change the opacity
+- Removed Auto Scan from NSC Loader because it didn't work, but now when you enter a Custom NSC file name, it saves to persistence and when you relaunch so you never have to retype it again.
+- Pressing LB + RB + X on a saved Custom NSC removes it's entry to save space. You have a 100 character limit, it will tell you when you hit it as a warning message.
+- New "Aggressive" Driving Style for Chauffeur (driver doesn't stop for anything and does everything illegal)
+- Auto Step-Out/In for Chauffeur is completely removed; didn't work properly
+- Stripper limit increased to 128
+- Object Spooner limit increase to 512
+- Object Spooner now has 314 preset props/assets to choose from
+
+### New in v1.0.2:
+
+- Custom NSC Loader now immediately writes newly added/removed scripts to disk when "Save To Disk After Change" is enabled
+- Custom NSC Loader stack sizes updated to official RAGE VM pool sizes (1424 Default, 5050 Medium, 8344 Large) to fix crashes when selecting Medium/Large stacks
+- New "Cruise Control" toggle in Vehicle Settings (row 26): maintains your exact vehicle speed when you release the gas until you press brake or gas again to slow down or speed up
+- New "Show Live Coordinates" toggle in Misc Settings (row 13): displays live X, Y, Z coordinates in the top-right corner (125ms update delay for all 3 coordinates, menu accent colour, auto-adjusting text position so X, Y, and Z never go off-screen)
+- Credits submenu text ("Join the Discord Server" and contributor names) is now coloured by the active menu accent colour
+- New "Touch Opens Doors" toggle in World & Weather (row 13, right above Open Closest Door): unlocks and swings open doors, gates, barriers, garages, and interior doors the moment you or your vehicle physically touch them
+- New "Close Closest Door" APPLY option in World & Weather (row 15, right under Open Closest Door): closes and latches the nearest door, gate, barrier, or garage
+- Replaced "< Apply >" text with "APPLY" across the menu cause it looked ugly asf
+- New "License Plate Style" Left/Right selector in LS Customs (row 16, right above Plate Text) with all 13 GTA V license plate styles: Blue on White 1/2/3, Yellow on Blue, Yellow on Black, North Yankton, eCola, Sprunk, Las Venturas, Liberty City, LS Car Meet, LS Panic, LS Pounders
+- Codebase bug & leak fixes:
+  - Fixed streaming focus leak (`NEW_LOAD_SCENE_START_SPHERE`) when loading North Yankton / Cayo Perico IPL presets from the World tab without teleporting, and guarded `TELEPORT_PLAYER_WITH_VEHICLE` with `IS_NEW_LOAD_SCENE_ACTIVE` -> `NEW_LOAD_SCENE_STOP`
+  - Fixed Vehicle Spawner preview model streaming leak (`SET_MODEL_AS_NO_LONGER_NEEDED` on cleanup) and guaranteed preview cleanup whenever the menu is closed or on the Home screen
+  - Fixed Lowrider Interior "Trim Colour" and "Metal Colour" blank row display bug by mapping raw `carcols.dat` colour IDs through `LSC_CHOICE_FOR_COLOUR`
+  - Fixed Persistent Settings wheel type clamp (`PERSIST_MAX_WHEEL_TYPE` increased from 9 to 12 so Supermod 3/4/5 wheel families persist)
+  - Fixed `IS_SELECTOR_ACTIVE` / `ADJUST_SELECTOR` submenu fall-through and Bodyguard/Attacker PED row 1 false selector state
+  - Fixed Attacker pool (`g_menu_attackers`) pruning so dead or cleared attackers free their tracking slots
+  - Fixed Drunk Mode clipset release (`REMOVE_ANIM_SET`) and prevented Drunk Mode / Camera Shake from cancelling each other's camera shake
+  - Removed duplicate `g_neon_anim_open` description branch in `core_menu.sch`
+
+### New in v1.0.3:
+
+- New "Custom Story PEDs" submenu at the top of PED Changer (row 0):
+  * Lists 112 named story characters across GTA V (the other 2 playable protagonists, main cast, family members, friends, heist crew members, FIB/IAA/antagonists, Strangers & Freaks, and minor cutscene/side characters).
+  * Dynamic 3-Protagonist Filtering: automatically hides whichever protagonist you currently have selected as your active character (Franklin, Michael, or Trevor) and displays the other two protagonists at rows 0 and 1 so you can customize their appearance in shared missions and cutscenes.
+  * Each character row displays the character's name on the left and their currently selected PED model name on the right (defaulting to their respective story model name, highlighted green when customized).
+  * Pressing A on any character opens a dedicated PED Picker submenu identical to Bodyguard/Attacker PED (Row 0: `PED Search` via on-screen keyboard supporting both catalog and custom addon models, Row 1: `Random PED`, Rows 2..761: all 760 catalog PEDs).
+  * Replaces customized story characters in both cutscenes (`REGISTER_ENTITY_FOR_CUTSCENE` with `CEO_IGNORE_MODEL_NAME` + seamless cutscene fallback) and gameplay encounters (transparent `SET_ENTITY_ALPHA` on the mission-owned ped + synchronized proxy ped) without breaking mission scripts, AI tasks, dialogue, or blips.
+- New "Language" submenu at the top of Menu Settings (row 0):
+  * 8 selectable languages: English, Spanish, German, Russian, Portuguese, French, Chinese, and Japanese. Chinese/Japanese glyph rendering is available for verification with the matching game and Nintendo Switch language settings; font assets are unchanged.
+  * Every language option displays "APPLY" when unselected and green "SELECTED" for the currently active language.
+  * Full localization across all 1,616+ UI strings (titles, categories, option rows, selector values, descriptions, instructional buttons, HUD timers, and welcome/autosave/siren notifications).
+  * The selected language is saved in namespaced SD menu settings when Persistent Settings is enabled and restored at startup. Existing selections remain compatible; English stays identifiable in the first row if CJK glyphs render as boxes.
+- New "Silent Sirens (Hold R3)" toggle in Vehicle Settings (row 27, default OFF): holding R3 in an emergency vehicle to mute siren audio while keeping emergency lights and traffic yielding active is now opt-in so R3 stays free for other mods unless enabled; saved in Persistent Settings (`SPx_PSTAT_BOOL1` bit 60).
+- Reduced `ragemenu.nsc` static footprint to `2,297` static words (down from `4,700` in v1.0.2 and `3,616` earlier in v1.0.3) and updated `achievement_controller.nsc` to launch `ragemenu` in `MULTIPLAYER_MISSION_STACK_SIZE` (5,050 words, 19-slot idle Singleplayer pool providing `2,753` words of free call-stack headroom without consuming any of the 4 `SCRIPT_XML_STACK_SIZE` slots) with same-frame fallback to `SCRIPT_XML_STACK_SIZE` (8,344 words).
+- Fixed "Casing the Jewel Store" (`jewelry_setup1`) mission crashes & softlocks when `ragemenu` is loaded:
+  * Removed unconditional per-frame `SET_PED/VEHICLE_DENSITY_MULTIPLIER_THIS_FRAME(1.0)` when Low Population is OFF (which previously overrode mission streaming/population budget reductions and forced 100% ambient traffic/peds on top of the pinned Vangelico interior, 43 physics props, and Sweatshop Heist Planning Board scaleforms).
+  * Converted `DISPLAY_HUD`, `DISPLAY_RADAR`, `SET_EVERYONE_IGNORE_PLAYER`, `SET_RUN_SPRINT_MULTIPLIER_FOR_PLAYER`, `SET_SWIM_MULTIPLIER_FOR_PLAYER`, `SET_VEHICLE_CHEAT_POWER_INCREASE`, `SET_VEHICLE_FRICTION_OVERRIDE`, `Seatbelt`, and menu-closed `ENABLE_CONTROL_ACTION` calls to strictly falling-edge resets so `ragemenu` never fights the Spy Glasses camera, Sweatshop Planning Board, or `SET_SCRIPTS_SAFE_FOR_CUTSCENE`.
+  * Automatically pauses `Touch Opens Doors` and `Custom Story PEDs` while `jewelry_setup1` is active so Vangelico's synchronized front door (`P_JEWEL_DOOR_L`), Lester's office door (`v_ilev_ss_door02`), and `CREATE_TRACKED_POINT` / `IS_TRACKED_POINT_VISIBLE` photo raycasts behind `IG_JEWELASS` are never obstructed.
+- New "Special Gun" Left/Right selector in Weapon Options (row 7): < OFF / Gravity Gun / Teleport Gun / Delete Gun / Airstrike Gun / Vehicle Gun / Force Gun / PED Gun >
+- New "World Mayhem" 4-row submenu in World & Weather (row 16): City Blackout / EMP, Meteor Shower, Armed Ped Riot, and Crazy Drivers
+- New dynamic "Unload Scripts" submenu in Custom NSC Loader:
+  * Only appears when at least one custom .nsc script is actively running from the loader.
+  * Main row displays badge "OPEN"; opening displays all currently loaded/running scripts.
+  * Each running script is listed with value "REMOVE" in red.
+  * Pressing A on any script immediately terminates that thread, frees its streaming bytecode handle from the RAGE heap, and removes it from the list.
+  * If the last active script is unloaded, the submenu automatically transitions back to the Custom NSC Loader where the option seamlessly disappears.
+- Multi-Agent Lead Code Audit & Logic Fixes (State Auditor & Edge-Case Validator):
+  * Fixed permanent menu input freeze caused by closing the menu via combo while an on-screen keyboard (OSK) prompt is open (`g_keyboard_active` is now cleanly cleared inside `CLOSE_ALL_SUBMENUS()`).
+  * Fixed Benny's Original Motorworks on-foot cursor trap: guarded `g_lsc_open` on-foot checks so browsing Benny's to spawn lowriders no longer clobbers `g_item = 0` / `g_scroll = 0` every frame.
+  * Fixed character slot corruption where equipping custom peds as Michael or Trevor caused `SLOT_FOR_MODEL` to fallback to 0, clobbering `g_franklin_ped`, breaking protagonist tracking, and causing hospital death recovery to force-respawn as Franklin.
+  * Decoupled Character Profile Left/Right selector from model apply in `util_ped_catalog.sch`: cycling Left/Right now only updates the UI display label, while pressing 'A' performs the model switch and streaming request.
+  * Fixed No-Clip hospital respawn air-freeze trap: player death in No-Clip now immediately resets `g_player_noclip` and `g_player_freecam` to FALSE so the player does not spawn floating in phase-walk outside hospitals.
+  * Fixed falling-edge vehicle multiplier leaks: stepping out of a vehicle now immediately resets `g_accel_applied`, `g_grip_applied`, and `g_bulletproof_tyres_applied` so physics do not get orphaned or misapplied to the next vehicle entered.
+  * Added player death auto-close: dying while the menu is open now cleanly closes the menu (`g_open = FALSE`), cleans up spawner/spooner previews, closes submenus, and restores controls across the "Wasted" screen.
+  * Guarded Stripper selector (row 12) from Left/Right cycling while an asynchronous model spawn is currently in flight (`< Loading >`).
+  * Guarded Custom NSC Loader row dispatch against dynamic header shifts when custom scripts terminate.
+  * Guarded Auto-Save Interval selector bounds check with `g_auto_save`.
+  * Updated Vehicle Search in Spawner from option type 3 (`< ... >`) to option type 2 ("OPEN").
+  * Added Benny's subpage cursor resets (`g_bennys_item`, `g_bennys_scroll`) to on-foot vehicle transitions.
+  * Unsuppressed `CAMERA_CONTROL, INPUT_FRONTEND_ACCEPT` upon menu close to match open suppression.
+  * Corrected protagonist slot mapping documentation comments in `util_story_peds.sch`.
+
+### New in v1.0.4:
+
+- Portable Radio Overhaul & Self Radio Integration:
+  * Dynamic Radio Wheel Validation: Portable Radio now dynamically queries the player's active radio wheel via official engine natives (`GET_NUM_UNLOCKED_RADIO_STATIONS`, `GET_RADIO_STATION_NAME`, and `SET_RADIO_TO_STATION_INDEX`). Only stations that are genuinely unlocked, installed, and present on that specific user's radio wheel (e.g., 14, 15, or full 26 stations) can be cycled or tuned, guaranteeing no dead, empty, or phantom stations appear.
+  * Restored "Self Radio" Integration: Added full support for the restored "Self Radio" station (`RADIO_19_USER`) from the Self Radio V NX mod. If installed and present on the radio wheel, it is dynamically detected and allows immediate tuning on foot and in vehicles. If not installed on a user's setup, it gracefully excludes itself based on the radio wheel state.
+  * Read-Only "Current Station" Display (Row 0): displays the currently tuned Portable Radio station in real time right in its value text.
+  * Preview Station Buttons (Rows 2 & 3): "Previous Station" and "Next Station" now display the exact previous and next station names in their right-hand value text based on the user's available stations so you always know what station is next and behind before switching.
+  * Live Radio Wheel Synchronization (`SYNC_RADIO_STATION_INDEX`): Opening or viewing the Portable Radio submenu automatically syncs with the engine's active radio station across vehicle entry, foot travel, and native radio wheel controls.
+
+### New in v1.0.5:
+
+- Full LS Customs (LSC) & Modding Overhaul:
+  * Smart Mod Slot Skipping (`LSC_NEXT_VALID_SLOT`): Cycling Left/Right on "Mod Slot:" now automatically analyzes the current vehicle and only stops on mod slots that actually exist and have mods on this specific car. No more blindly clicking through 40 empty slots that say "NOT AVAILABLE" or "None".
+  * Auto-Slot Detection on Vehicle Entry: Opening LS Customs or entering a vehicle automatically scans the car's mod kit and selects the first customizable slot fitted on the vehicle.
+  * Localized Part Names: "Selected Variant" now dynamically resolves real in-game localized part names via `GET_MOD_TEXT_LABEL` + `GET_FILENAME_FOR_AUDIO_CONVERSATION` (e.g. `< Carbon Wing >`, `< Tuner Lip >`) across all 6 supported languages, with clean fallback to `< Level X >` for performance mods and `< Part X >` for cosmetic mods instead of raw numbers.
+  * Live Variant Progress Indicators: Mod variant selectors display exact progress `< [Part Name] (X/Y) >` and `< Stock (0/Y) >` so you know exactly which part you are on and how many total parts exist for that slot.
+  * Dynamic Variant Count Row: "Available Variants" row now dynamically displays `< X Variants >` for any number of mods instead of being capped at 15.
+  * Dual-Row Variant Cycling & Quick Stock Toggle: Pressing Left/Right while highlighting either row 3 ("Selected Variant") OR row 4 ("Available Variants") smoothly cycles and applies parts. Pressing A on row 4 instantly toggles between Stock (-1) and fitted variants, while pressing A on row 2 ("Mod Slot:") jumps straight down to row 3.
+  * Multi-Kit "Max All" & "Return To Stock": `APPLY_LSC_MAX_TO_VEHICLE` and `APPLY_LSC_STOCK_TO_VEHICLE` now iterate across all available mod kits on the vehicle up to `MOD_DOOR_R` (slots 0..42), ensuring Bennys and DLC add-on kits (chassis, hydraulics, trunk, engine bays, doors) are fully upgraded or restored.
+  * Subpage GXT Label Resolution: Resolved text labels in "Lowrider Interior" and "Extras & Livery" subpages (`INTERIOR_SLOT_NAME_TEXT`, `INTERIOR_VARIANT_NAME_TEXT`, and `LIVERY_NAME_TEXT`) through `LSC_RESOLVE_LABEL`, replacing raw GXT identifiers (`"CMOD_INT_1"`, `"LIV_01"`) with clear, localized names.
+
+- Universal Teleport Ground-Scan & Void-Fall Prevention System:
+  * Zero-Void Falling: Every single teleportation in the menu (Waypoints, Auto-Waypoints, 19 Robbable Stores, 35 Locations, Objective Blips, Custom Entered Coords, Auto-Objective After Cutscene, and Special Gun Teleport Gun) now routes through a two-stage pre-teleport collision and ground-probe pipeline (`START_TELEPORT` / `PROBE_GROUND_Z`).
+  * Asynchronous Background Pre-Streaming: When teleporting to distant coordinates where collision geometry is not yet resident in Nintendo Switch RAM, the player entity remains safely at their current position while streaming focus (`SET_FOCUS_POS_AND_VEL` + `LOAD_SCENE` + `NEW_LOAD_SCENE_START_SPHERE`) pre-loads the destination cell in the background. The entity is warped only when solid ground is verified, completely eliminating the 5-7s falling-through-the-void drop.
+  * Instant Local Teleports: If collision is already resident in memory (local jumps or nearby stores/locations), `PROBE_GROUND_Z` returns TRUE on frame 0, warping the player immediately with zero delay.
+  * Dynamic Elevation Sweeps: For waypoints and destinations where Z is 0.0 or 1.0, the scanner sweeps vertical elevations from 950.0m down to -30.0m (covering mountain peaks like Mt. Chiliad, rolling hills, sea level, and underground subways/tunnels) and snaps the entity directly onto solid ground + 1.0m (or + 1.5m if driving).
+  * Safe Collision Binding: Warping sets `SET_ENTITY_LOAD_COLLISION_FLAG` and `SET_ENTITY_SHOULD_FREEZE_WAITING_ON_COLLISION` on the ped or vehicle, guaranteeing physics do not slip through geometry during frame transitions.
+  * Vehicle Integrity: Vehicle teleports automatically call `SET_VEHICLE_ON_GROUND_PROPERLY` to ensure stable wheel contact without bouncing or flipping.
+
+- MP DLC IPL Loading & Streaming Enablement:
+  * Engine MP DLC Map Mode: Added `ENABLE_DLC_MAP_STREAMING()` (`ON_ENTER_MP()` + base heist police interior request `"hei_dt1_19_interior_0_heist_police_dlc_milo_"`), which switches RAGE's internal map streamer into MP mode and initializes MP DLC map change manifests.
+  * MP DLC IPLs Enabled: Unlocks DLC map interiors (such as Dignity Party Yacht, Aircraft Carrier, Casino doors, Gunrunning Bunkers, Online Apartments, and custom MP interiors) from being blocked or failing to stream in Single Player.
+  * Added IPL Preset 25: Mission Row Police Heist Interior (`"hei_dt1_19_interior_0_heist_police_dlc_milo_"`), fully selectable, loadable, and unloadable in World & Weather (row 3).
+
+- Removed "Self Radio" from Portable Radio:
+  * Excluded `RADIO_19_USER` from the portable radio catalog and station-filtering pipeline due to Switch `.nsc`/RPF audio streaming limits with NSO output.
+  * Portable Radio now cleanly filters and tunes across all 26 official unlocked base and DLC stations without ghost entries or silence.
+
+
+### New in v1.0.6:
+
+- Fixed Description Box Cut-off:
+  * Resolved long-standing issue where description help text truncated after 1.5 - 2 lines.
+  * Replaced engine-clamped ADD_TEXT_COMPONENT_SUBSTRING_KEYBOARD_DISPLAY (which hard-capped text at 99 characters) with ADD_TEXT_COMPONENT_SUBSTRING_PLAYER_NAME across MENU_DESCRIPTION_TEXT, MENU_TEXT, and MENU_TEXT_RIGHT, allowing multi-line description text to render fully across all languages.
+- Bodyguards Submenu Expansion:
+  * Added "Allow in Vehicle" toggle: Bodyguards dynamically find and board any available passenger seats when the player enters a vehicle, and automatically exit when the player leaves the vehicle.
+  * Added "TP When Too Far" toggle: When bodyguards fall behind the configured distance threshold, they immediately teleport to the player's vicinity. When the player is driving, distant guards seamlessly warp straight into free vehicle seats to keep up.
+  * Dynamic "TP Distance:" selector row: Appears below the TP toggle when enabled, allowing distance threshold adjustment from 10m to 500m (default 50m) via Left/Right (step 1) or on-screen keyboard entry (press A).
+- Direct SD Card Persistence Overhaul: Fully incorporated and verified ScriptHookV-NX (subsdk5) direct SD card file persistence:
+  * Restores all toggles (God Mode, Live Coords, etc.) cleanly across game restarts with zero reliance on single-player story saves (SGTA50000).
+  * Storage Self-Test passes 100% on Switch hardware with 0 rejected writes.
+
+- In-Menu "ScriptHookV-NX Plugins & Mods Manager":
+  * Menu Settings -> ScriptHookV-NX Plugins opens a list of up to 16 discovered modules, with a separate seven-row details page for Load Now, Startup Mode, current status, mapped memory, request results and Kill Process at the bottom.
+  * Startup Mode: Auto (.nro) loads on launch, Manual (.nro.manual) waits for a load request, and Disabled (.nro.disabled) prevents loading. Left/Right stages a choice; A saves it and verifies the backend's readback. A star marks an unapplied change. Filenames and saved policy refresh immediately after applying.
+  * Load Now requests one load without changing startup mode. Disabled modules must first be set to Manual or Auto. Requests report acceptance separately from their eventual loading result.
+  * Rescan Plugins discovers added or renamed files while retaining loaded modules. No hot unload or replacement is exposed: resident scripts and native handlers remain mapped until GTA closes. Changed startup policies apply safely on the next launch.
+  * Kill Process stops the plugin's cooperative script without invalidating loaded code or registered natives. It is inactive when no script is running. Load Now can restart a stopped or finished script; Startup Mode remains unchanged.
+  * Color-coded Running, Ready, Queued, Disabled, Restart, Stopped, Finished and Error states; cached list refreshes every 500ms. Ready no longer incorrectly implies Manual startup policy. Navigation returns from details to the list, then Menu Settings. UI labels and instructions cover all eight menu languages.
+  * The matched subsdk5, menu and ragemenu.snb are required. Existing saved MEGATARD settings and persistence schema are preserved. The loader and standalone manager also work without an NSC menu.
+
+
+### New in v1.0.7: 
+
+- Performance & Stability Overhaul (Zero Frame Drops):
+  * Eliminates the 2-3 FPS frame drop when opening the menu on Nintendo Switch (~2.0-2.5ms frame-time recovery, maintaining full 40 FPS).
+  * Flash Scaleform ActionScript 2 slot caching: Instructional buttons prompts are cached instead of being destroyed and rebuilt every frame.
+  * Dirty-Flag Description System: Precomputes layout and backdrop heights once upon navigation or language changes, saving hundreds of text measurement cycles per frame.
+  * Description Formatting & Truncation Fix: Replaced single-placeholder "STRING" text command with "CELL_EMAIL_BCON" (10 consecutive ~a~ parameter slots). Long descriptions up to 560 characters across all 8 languages now render completely without truncation.
+  * Submenu Null-Safety: Hardened description layout and proc string initialization against null/empty strings to guarantee stability entering ScriptHookV-NX Plugins, Custom NSC Loader, and Object Spooner.
+  * RAGE VM Stack Doubled to 15,900 Words: Upgraded execution stack allocation from 8,344 to 15,900 words via the official ACTIVITY_CREATOR_INT_STACK_SIZE pool, completely eliminating script thread crashes when opening Object Spooner, Custom NSC Loader, and ScriptHookV-NX Plugins. Hardware runtime verified.
+  * Navigation state compaction: UPDATE_SCROLL and SAVE_NAVIGATION_STATE only run when cursor or page changes occur.
+  * Main loop background task throttling: Script thread table scans (chaosmod check) are throttled to every 2,000ms.
+  * Background routine guards: Special Gun, Bodyguard Follow, Vehicle Hazards, Chauffeur, Neon Animation, and NoClip lock only execute when their features are active.
+  * Long-Session Stability & Entity Leak Prevention: Automatic cleanup every 5 seconds clears dead attackers, bodyguards, brawlers, strippers, and map blips so game memory and entity pools stay clean over long play sessions.
+  * Live Coordinates & Speedometer optimization: Cached coordinate string formatting on a 100ms timer and cached player ped/vehicle handles.
+- Saved Vehicles Submenu in Vehicle Spawner:
+- Vehicle Spawner & Vehicle List Submenu Overhaul:
+  * "Spawn by Model Name" relocated directly under "Saved Vehicles" (Row 2).
+  * Replaced horizontal Left/Right "Vehicle:" selector with scrollable "Vehicle List" submenu ("OPEN"):
+    - Full category header, automatic focus on currently selected vehicle, green "SELECTED" / "SELECT".
+    - Pressing A selects the vehicle and spawns 1 copy immediately.
+    - Up/Down cursor moves smoothly sync and update the live 3D preview model in front of the player.
+  * Vehicle Preview Isolation: 3D preview only renders when inside "Vehicle List" submenu; cleanly deleted elsewhere.
+  * Save Vehicle: captures current car model, custom colors, pearlescent, wheel types, plates, neon RGB, tyre smoke, hydraulics, all 50 LSC/Bennys mods, and 14 extras.
+  * Name your vehicle via the Switch OSK keyboard (up to 24 characters).
+  * Saved vehicles persist directly to your SD card (`megatard-vehicles-*.bin`) using ScriptHookV-NX dual-generation file storage with CRC32 protection.
+  * Select any saved vehicle to spawn it directly from the spawner with all mods intact ("SELECTED" in green).
+  * Delete protection: press LB + RB + X on any saved vehicle row to open the "Are you sure?" confirmation prompt before deleting.
+  * If on foot when pressing Save Vehicle, displays "No Vehicle" in red.
+
+### New in v1.0.8: 
+Fixes:
+  * Auto-repair now only repairs vehicles when damage is detected (health, engine, body, or fuel tank < 1000) instead of every frame, eliminating physics heap exhaustion and collision mesh churn.
+  * Hardened Driving Loop: Validates vehicle entity existence and alive status before any speed or property access.
+  * Streaming Model Leak Fix: Previews cleanly release requested CD image models even if cancelled before spawn completes.
+  * Dynamic Custom Vehicle Cleanup: Spawned vehicles are automatically unpinned and released when dead or abandoned during gameplay.
+  * Vehicle List Scrolling Optimization: Cached DLC vehicle category counts to prevent frame drops while browsing.
+
+- Story Mission & Heist Safety:
+  * Touch Opens Doors pauses during active story missions to prevent breaking scripted mission doors (such as the Jewel Store heist setup).
+  * World Mayhem (Meteors, Riot, Crazy Drivers) automatically pauses during active missions.
+  * NPC Brawl will never recruit or target mission NPCs.
+
+- Speedometer Optimization:
+  * Entity safety checks and cached vehicle model name lookups.
+
+- Clean Entity Compaction:
+  * Cleans and nulls trailing array entries across all spawned NPC pools.
+
+### New in v1.0.9: 
+
+- Vehicle Control Overhaul (17 Options):
+  * Full door operations: Open/Close All, individual Door picker (FL, FR, RL, RR, Hood, Trunk), Open, Close, and Break Selected Door.
+  * Full window operations: All Down/Up, individual Window picker, Roll Down, Roll Up, and Pop Front Windscreen.
+  * Cabin Light & Convertible Roof: Interior light toggle and convertible roof raise/lower.
+  * Engine, Hazards, Seat Switch, Dirt Level, and Wash Vehicle.
+- Time & Weather Upgrades (9 Options):
+  * Sync with System Time: Reads Nintendo Switch real-world RTC clock to set game time.
+  * Wind Speed Controller: 5 physical force levels (Calm, Light, Moderate, Strong, Gale).
+  * Freeze Weather: Locks and persists weather conditions indefinitely.
+- Portable Radio Expansion:
+  * Skip Track: Skips forward to the next song on any active station.
+- Weapon Settings:
+  * Fire Bullets: Incendiary ammunition ignites targets on impact.
+
+### New in v1.1:
+
+- Restored Chinese and Japanese in Menu Settings > Language.
+  * Re-enabled their existing translations, populated every language-selection
+    label, and accepted both new selections when reloading saved settings.
+
+- Reworked the ScriptHookV-NX Plugins catalogue and Rescan Plugins workflow.
+  * Removed the menu's fixed 16-entry cache and separated catalogue growth from
+    resident plugin admission in the revised v1.4.1 runtime.
+  * Added completed-scan generations, explicit scan errors, identity-based detail
+    selection and an eight-row display cache.
+  * Added files and changed startup suffixes refresh; missing unmapped entries
+    disappear while resident mappings remain valid until GTA exits.
+- Replaced the Custom NSC Loader saved-name limits with a paged SD catalogue.
+  * Migrates prior saved names and uses prepared page banks plus a committed root.
+  * Replaced the old character counter with the live free-stack count beside the
+    selected official VM stack size. Full pools refuse a new script launch.
+- Renamed Acceleration Boost to Acceleration Speed and reworked Tyre Grip Strength.
+  * Both offer 0.05–999, Left/Right steps of 0.05, Normal at 1.00 and A for a
+    five-character numeric entry. Values above 999 clamp to 999.
+  * Acceleration retains the port's existing high-speed torque protection.
+  * Replaced collision-friction adjustment with lower-grip tyre levels below
+    Normal and grounded lateral assistance above Normal. The displayed strength
+    is not a literal handling-data multiplier; vehicle/class behavior still varies.
+- Misc Options: Director Mode Density & Police Spawner:
+  * Replaced Low Population and NPC Density with Director Mode counterparts
+    "Population Density" and "Vehicle Density" (< None / Low / Medium / Normal / High >),
+    defaulting to Normal so missions remain unaffected.
+  * Added the Police Spawner submenu (12 peace-officer branches, all 93 weapons &
+    melee via Left/Right or a 94-entry Police Weapon List submenu, per-branch
+    patrol vehicles including 8-seat black SWAT Granger exterior side running boards,
+    dynamic occupant count slider, Ambient Law / Ally Squad / Hostile modes synced
+    with Ignore Police / Everyone Ignores Player / Never Wanted, blips, god mode,
+    and cleanup).
+- Player Settings: Access Restricted Areas & Character Animation:
+  * Added "Access Restricted Areas" using ScriptHookV-NX global read/write natives
+    to clear Switch restricted-area trespassing flags and silence base/prison alarms.
+  * Added "Character Animation" with 16 looping animations (None + 15 actions) that
+    fall back to male/female celebration DLC dictionaries when available and cancel
+    cleanly on player movement, vehicle entry, ragdoll, noclip, death, or cutscenes.
+- Teleport Options & Coordinate Display Fix:
+  * Added all 21 missing landmark destinations (56 total Locations rows).
+  * Replaced broken Switch float value drawing on custom Teleport X/Y/Z rows with
+    exact string formatting, added "NONE" unset defaults to prevent accidental
+    (0, 0, 0) ocean teleports, and persisted X/Y/Z values/flags on SD storage with
+    pre-v1.1 save migration.
+

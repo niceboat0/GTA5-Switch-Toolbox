@@ -196,7 +196,7 @@ static int gh_load(FILE *f, long long base, GcHead *gh) {
     memset(gh, 0, sizeof(*gh));
     u8 raw[16];
     if (fseeko(f, base, SEEK_SET) != 0) return GC_DLC_ERR_IO;
-    if (fread(raw, 1, 16, f) != 16) return GC_DLC_ERR_FORMAT;
+    if (fread(raw, 1, 16, f) != 16) return ferror(f) ? GC_DLC_ERR_IO : GC_DLC_ERR_FORMAT;
     if (rd_u32(raw) != RPF7_MAGIC) return GC_DLC_ERR_FORMAT;
 
     u32 ec = rd_u32(raw + 4);
@@ -428,13 +428,18 @@ static int hide_hd_in(u8 *b, const RpfHdr *h, GcDlcStats *st) {
 static int hide_hd_rec_fp(FILE *f, long long base, GcDlcStats *st, int depth) {
     if (depth > MAX_NEST_DEPTH) return 0;
     GcHead gh;
-    if (gh_load(f, base, &gh) != GC_DLC_OK) return 0;
+    int rc = gh_load(f, base, &gh);
+    /* A .rpf-named entry is not guaranteed to be an RPF container. Preserve
+       the old tolerant traversal for non-RPF data, but do not swallow an
+       allocation or real read error after live bytes may already be changed. */
+    if (rc == GC_DLC_ERR_FORMAT) return 0;
+    if (rc != GC_DLC_OK) return rc;
     RpfHdr *h = &gh.h;
 
     int n_here = hide_hd_in(gh.head, h, st);   /* 改 head 缓冲里的 names 字符 */
     if (n_here > 0) {
         gh.dirty = 1;
-        gh_flush(f, base, &gh);                /* ★ 只写头部区（KB 级） */
+        if (gh_flush(f, base, &gh)) {gh_free(&gh);return GC_DLC_ERR_IO;}                /* ★ 只写头部区（KB 级） */
     }
 
     /* 递归内嵌 rpf：只从 TOC 拿子容器位置，不对数据区做整体缓冲 */
@@ -457,7 +462,9 @@ static int hide_hd_rec_fp(FILE *f, long long base, GcDlcStats *st, int depth) {
         if (nb == 0) continue;
         if (od && d8 && od != d8) continue;   /* 压缩存储：跳过 */
         /* ★ 子容器用「文件绝对偏移」寻址，不做全量缓冲 */
-        n_sub += hide_hd_rec_fp(f, base + (long long)off * 512, st, depth + 1);
+        int sub=hide_hd_rec_fp(f, base + (long long)off * 512, st, depth + 1);
+        if(sub<0) {gh_free(&gh);return sub;}
+        n_sub+=sub;
     }
     gh_free(&gh);
     return n_here + n_sub;
@@ -468,7 +475,11 @@ static int conv_inner_fp(FILE *f, long long base, GcDlcStats *st, int depth) {
     if (depth > MAX_NEST_DEPTH) return GC_DLC_OK;
     GcHead gh;
     int rc = gh_load(f, base, &gh);
-    if (rc != GC_DLC_OK) return rc;       /* 不是合法 RPF7 ⇒ 当普通数据跳过 */
+    /* Not every archive named *.rpf is a raw RPF7 container (some are
+       compressed or opaque data). Skip those as before. Allocation and I/O
+       failures are different: propagate them so the outer guard can roll back. */
+    if (rc == GC_DLC_ERR_FORMAT) return GC_DLC_OK;
+    if (rc != GC_DLC_OK) return rc;
     RpfHdr *h = &gh.h;
     int changed = 0;
 
@@ -518,13 +529,14 @@ static int conv_inner_fp(FILE *f, long long base, GcDlcStats *st, int depth) {
                 }
                 if (st) st->n_nested_rpf++;
                 /* ★ 子容器用文件绝对偏移寻址（不做全量缓冲） */
-                conv_inner_fp(f, base + (long long)off * 512, st, depth + 1);
+                rc=conv_inner_fp(f, base + (long long)off * 512, st, depth + 1);
+                if(rc) {gh_free(&gh);return rc;}
             }
         }
     }
-    if (changed) { gh.dirty = 1; gh_flush(f, base, &gh); }
+    if (changed) { gh.dirty = 1; rc=gh_flush(f, base, &gh); }
     gh_free(&gh);
-    return GC_DLC_OK;
+    return rc;
 }
 
 /* ---------- ① 转换顶层名字池（变长，需重建 + 重映射）—— v6: 流式版 ----------
@@ -770,15 +782,19 @@ int gc_dlc_convert(const char *path, GcDlcStats *st, char *err, size_t errsz) {
     if (gh.dirty) { rc = gh_flush(f, 0, &gh); if (rc != GC_DLC_OK) { gh_free(&gh); fclose(f); return rc; } }
 
     /* ② 内嵌 rpf 扩展名（流式，只碰各子容器头部区） */
-    conv_inner_fp(f, 0, st, 0);
+    rc=conv_inner_fp(f, 0, st, 0);
 
     /* ②b 屏蔽高清贴图（流式，只改名，零搬移） */
-    hide_hd_rec_fp(f, 0, st, 0);
+    if(!rc) {
+        int hidden=hide_hd_rec_fp(f, 0, st, 0);
+        if(hidden<0) rc=hidden;
+    }
 
     gh_free(&gh);
-    fflush(f);
+    if(fflush(f) || ferror(f)) rc=GC_DLC_ERR_IO;
+    if(fclose(f)) rc=GC_DLC_ERR_IO;
+    if(rc) {put_err(err,errsz,"Nested RPF or write failure");return rc;}
     fsdevCommitDevice("sdmc");
-    fclose(f);
     return GC_DLC_OK;
 }
 
@@ -808,14 +824,16 @@ int gc_dlc_hide_hd_textures(const char *path, int *removed, char *err, size_t er
     memset(&st, 0, sizeof(st));
     int n = hide_hd_rec_fp(f, 0, &st, 0);      /* 内部按需写回头部区 */
 
-    if (n == 0) {                              /* 没有可屏蔽的 ⇒ 无需提交 */
-        fclose(f);
-        if (removed) *removed = 0;
+    if (n <= 0) {
+        int failed = n < 0;
+        if (fclose(f) && !failed) { n=GC_DLC_ERR_IO; failed=1; }
+        if (failed) { put_err(err,errsz,"RPF read or write failed"); return n; }
+        if (removed) *removed = 0;               /* 没有可屏蔽的 ⇒ 无需提交 */
         return 0;
     }
-    fflush(f);
+    int fail=fflush(f) || ferror(f);
+    if(fclose(f) || fail) {put_err(err,errsz,"RPF write failed");return GC_DLC_ERR_IO;}
     fsdevCommitDevice("sdmc");
-    fclose(f);
     if (removed) *removed = n;
     return n;
 }
