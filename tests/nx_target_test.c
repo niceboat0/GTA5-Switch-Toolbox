@@ -24,6 +24,7 @@ int main(void){
     put("nx-target-fixture/export/SGTA50000/00000001/SGTA50000/SGTA50000","new-save");put_header("nx-target-fixture/export/SGTA50000/Headers/00000001/SGTA50000.header","SGTA50000");
     put("nx-target-fixture/users/B13EBABEBABEBABE/545408A7/00000001/SGTA50000/SGTA50000","old-save");put_header("nx-target-fixture/users/B13EBABEBABEBABE/545408A7/Headers/00000001/SGTA50000.header","SGTA50000");
     put("nx-target-fixture/users/B13EBABEBABEBABE/545408A7/00000001/SGTA50001/SGTA50001","other-save");put_header("nx-target-fixture/users/B13EBABEBABEBABE/545408A7/Headers/00000001/SGTA50001.header","SGTA50000");
+    mk("nx-target-fixture/users/1234567890ABCDEF/545408A7/00000001");mk("nx-target-fixture/users/1234567890ABCDEF/545408A7/00000001/SGTA50000");
     put("nx-target-fixture/users/1234567890ABCDEF/545408A7/00000001/SGTA50000/SGTA50000","fallback-save");
     char profile[640];assert(nx_find_profile(profile,sizeof(profile))==0);assert(strstr(profile,"B13EBABEBABEBABE/545408A7"));
     NxTargetSave slots[15];assert(nx_scan_profile(profile,slots,15)==2);int mismatch=0;for(int i=0;i<2;i++)if(!strcmp(slots[i].slot,"SGTA50001"))mismatch=!slots[i].header_ok;assert(mismatch);
